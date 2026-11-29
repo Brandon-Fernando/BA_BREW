@@ -494,6 +494,7 @@ export const buttonComplete = {
     backgroundColor: "#D9A699"
   }, 
   complete: {
-    backgroundColor: "#CA5050"
+    backgroundColor: "#CA5050", 
+    boxShadow: "2px 2px 0px #650000"
   }
 }

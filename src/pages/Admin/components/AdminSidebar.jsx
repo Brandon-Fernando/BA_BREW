@@ -10,6 +10,7 @@ const AdminSidebar = ({selectedOrderId, order}) => {
   ];
 
   const [completedByItem, setCompletedByItem] = useState({});
+  const [isConfirm, setIsConfirm] = useState(false);
 
   const totalDrinks = order.cart.reduce(
     (total, item) => total + Number(item.quantity),
@@ -107,17 +108,23 @@ const AdminSidebar = ({selectedOrderId, order}) => {
 
       {/* FOOTER  */}
       <div className="admin-sidebar-footer">
-        <motion.button 
-          className="admin-sidebar-btn"
-          variants={buttonComplete}
-          animate={completedDrinks === totalDrinks ? "complete" : "incomplete"}
-        >
-          {completedDrinks === totalDrinks ? (
-            <span>Complete Order</span>
-          ) : (
-            <span>{completedDrinks} / {totalDrinks} Completed</span>
-          )}
-        </motion.button>
+        {isConfirm ? (
+          <div>
+          </div>
+        ) : (
+          <motion.button 
+            className="admin-sidebar-btn"
+            variants={buttonComplete}
+            animate={completedDrinks === totalDrinks ? "complete" : "incomplete"}
+          >
+            {completedDrinks === totalDrinks ? (
+              <span>Complete Order</span>
+            ) : (
+              <span>{completedDrinks} / {totalDrinks} Completed</span>
+            )}
+          </motion.button>
+        )}
+        
       </div>
     </>
   )

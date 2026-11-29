@@ -34,9 +34,9 @@ const TrackOrder = () => {
 
   if (!order) {
     return (
-      <div className="admin-order-load">
+      <div className="track-order-load">
         <BackButton path="/admin/orders" />
-        <div className="load-admin">
+        <div className="load-track">
           <Loading isLoading={true} text={"loading order"}/>
         </div>
        

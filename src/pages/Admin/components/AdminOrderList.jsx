@@ -37,6 +37,7 @@ const AdminOrderList = ({
           transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
           animate={order.id === activeOrderId ? "selected" : "unselected"}
           onClick={() => handleSelect(order.id, order)}
+          whileTap={{scale: 0.9}}
         >
           {/* STATUS / BUTTON  */}
           <div className="admin-order-status">
