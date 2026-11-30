@@ -31,11 +31,15 @@ const MenuList = ({coffeePath, menu}) => {
              className="drink-title-button"
              variants={index % 2 === 1 ? slideInFromLeft: slideInFromRight}
             >
+
+              <div className="view-btn-wrapper">
+                <i className="fa-solid fa-angle-right"/>
+              </div>
               <span className="drink-title">{drink.title}</span>
 
-              <div className="view-button-wrapper">
+              {/* <div className="view-button-wrapper">
                 <button className="view-button">view</button>
-              </div>
+              </div> */}
               
             </motion.div>
           </motion.div>

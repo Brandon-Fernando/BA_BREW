@@ -41,7 +41,7 @@ body {
 
 /* BUTTON  */
 .button{
-  box-shadow: 3px 3px 0px #650000;
+  /* box-shadow: 3px 3px 0px #650000; */
   color: #EADDCA;
   display: flex;
   align-items: center;
@@ -54,6 +54,10 @@ body {
   border-radius: 50px;
   border: none;
   /* width: 100%; */
+}
+
+.button:active{
+  scale: 0.95;
 }
 
 .red{

@@ -75,7 +75,7 @@
   justify-content: center;
   background-color: #CA5050;
   border-radius: 50px;
-  box-shadow: 1.5px 1.5px 0px #650000;
+  /* box-shadow: 1.5px 1.5px 0px #650000; */
   color: #EADDCA;
   font-size: 10px;
   z-index: 1;

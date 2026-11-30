@@ -39,6 +39,12 @@ export default function CoffeeCards() {
         <motion.article
           className={`card ${option.parentClass}`}
           variants={staggerChildren}
+          // variants={{
+          //   ...staggerChildren,
+          //   pressed: { scale: 0.95, transition: { duration: 0.08 } },
+          // }}
+          // whileTap="pressed"
+          whileTap={{ scale: 0.95 }}
         >
           <Link 
             className={`menu-link ${option.childClass}`}

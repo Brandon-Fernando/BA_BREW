@@ -44,16 +44,10 @@
 }
 
 /* Background shape only—this layer casts the shadow. */
-.card-top::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-
-  background: url("/shapes/top-no-shadow.svg")
-    center / 100% 100% no-repeat;
-
-  filter: drop-shadow(6px 8px 0 #700000);
+.card-content-top,
+.card-content-middle,
+.card-content-bottom {
+  background-color: #CA5050;
 }
 
 /* Content clips to the exact same shape. */
@@ -76,17 +70,6 @@
 
 
 /* MIDDLE  */
-.card-middle::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-
-  background: url("/shapes/middle-no-shadow.svg")
-    center / 100% 100% no-repeat;
-
-  filter: drop-shadow(6px 8px 0 #700000);
-}
 
 /* Content clips to the exact same shape. */
 .card-content-middle {
@@ -118,17 +101,6 @@
 
 
 /* BOTTOM  */
-.card-bottom::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-
-  background: url("/shapes/bottom-no-shadow.svg")
-    center / 100% 100% no-repeat;
-
-  filter: drop-shadow(6px 8px 0 #700000);
-}
 
 .card-content-bottom {
   position: absolute;

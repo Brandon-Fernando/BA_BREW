@@ -58,13 +58,12 @@
   width: 100%;
   background-color: #E1D3BF;
   position: relative;
-  height: 6rem;
-  padding: 0rem 2rem;
+  height: 8rem;
+  padding: 1rem 1.5rem;
   align-items: center;
   margin-left: -2rem;
   border-top-right-radius: 30px;
   border-bottom-right-radius: 30px;
-
 }
 
 .drink-card-wrapper.reverse{
@@ -78,22 +77,24 @@
 
 
 .coffee-img{
-  height: 10rem;
+  height: 12rem;
   position: absolute;
-  top: -3rem;
+  /* left: 0rem; */
+  /* top: rem; */
 }
 
 .drink-title-button {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: flex-end;
   margin-left: auto;
   gap: 0.5rem;
+  height: 100%;
 }
 
 .drink-card-wrapper.reverse .coffee-img{
-  right: 1rem;
+  right: 0rem;
 
 }
 
@@ -112,6 +113,17 @@
 
 .view-button-wrapper{
   width: 4rem;
+}
+
+.view-btn-wrapper{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50px;
+  color: #EADDCA;
+  background-color: #D88E86;
 }
 
 .view-button{

@@ -95,6 +95,7 @@ const DrinkPage = () => {
           variants={slideUpButton}
           initial="hidden"
           animate="visible"
+          whileTap={{ scale: 0.95 }}
           // exit="exit"
         >
           add to cart
