@@ -104,6 +104,10 @@
   gap: 0.5rem;
 }
 
+.search-result-card:active{
+  scale: 0.95
+}
+
 .search-result-card:focus:not(:focus-visible){
   outline: none;
 }

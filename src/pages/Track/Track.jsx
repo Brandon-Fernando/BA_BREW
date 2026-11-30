@@ -7,8 +7,32 @@ import { staggerContainer, staggerChildren } from "../../animations/motionVarian
 
 const Track = () => {
   const [orders, setOrders] = useState([]);
-  const [searchedOrders, setSearchedOrders] = useState([]);
-  const [phoneNumber, setPhoneNumber] = useState("");
+  // const [searchedOrders, setSearchedOrders] = useState([]);
+  // const [phoneNumber, setPhoneNumber] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState(
+  () => sessionStorage.getItem("trackPhoneNumber") ?? ""
+);
+
+const handleChange = (event) => {
+  const number = event.target.value;
+  setPhoneNumber(number);
+  sessionStorage.setItem("trackPhoneNumber", number);
+};
+
+const [searchedPhoneNumber, setSearchedPhoneNumber] = useState(
+  () => sessionStorage.getItem("trackSearchedPhoneNumber") ?? ""
+);
+
+const searchedOrders = searchedPhoneNumber
+  ? orders.filter(
+      (order) => order.customerInfo.phoneNumber === searchedPhoneNumber
+    )
+  : [];
+
+const handleSearchOrders = (number) => {
+  setSearchedPhoneNumber(number);
+  sessionStorage.setItem("trackSearchedPhoneNumber", number);
+};
 
 //  const [loading, setLoading] = useState(true);
 
@@ -27,15 +51,15 @@ const Track = () => {
     return unsubscribe;
   }, []);
 
-  const handleSearchOrders = (number) => {
-    setSearchedOrders(
-      orders.filter((order) => order.customerInfo.phoneNumber === number)
-    );
-  };
+  // const handleSearchOrders = (number) => {
+  //   setSearchedOrders(
+  //     orders.filter((order) => order.customerInfo.phoneNumber === number)
+  //   );
+  // };
 
-  const handleChange = (event) => {
-    setPhoneNumber(event.target.value)
-  }
+  // const handleChange = (event) => {
+  //   setPhoneNumber(event.target.value)
+  // }
 
 
   return(
@@ -53,10 +77,11 @@ const Track = () => {
           <div className="searchbar">
             <i className="fa-solid fa-phone"/>
 
-            <input 
-              type="tel" 
+            <input
+              type="tel"
               inputMode="numeric"
               className="searchbar-input"
+              value={phoneNumber}
               onChange={handleChange}
             />
 
@@ -77,10 +102,7 @@ const Track = () => {
           Search
         </button>
       </div>
-      
-      <div className="search-results-wrapper">
-        <SearchResult />
-      </div>
+
 
       {/* RESULTS  */}
       {searchedOrders.length > 0 && (
