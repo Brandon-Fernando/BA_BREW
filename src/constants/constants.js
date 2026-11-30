@@ -47,12 +47,18 @@ export const SPECIALTY_COFFEES = [
     options: CUSTOMIZE_OPTIONS, 
     menu: "specialty coffees"
   }, 
+  // {
+  //   id: "pumpkin-spiced",
+  //   title: "Pumpkin Spiced", 
+  //   options: CUSTOMIZE_OPTIONS, 
+  //   menu: "specialty coffees"
+  // }, 
   {
-    id: "pumpkin-spiced",
-    title: "Pumpkin Spiced", 
+    id: "banana-bread", 
+    title: "Banana Bread", 
     options: CUSTOMIZE_OPTIONS, 
     menu: "specialty coffees"
-  }, 
+  },
   {
     id: "coconut", 
     title: "Coconut", 
@@ -95,5 +101,48 @@ export const SPECIALTY_COFFEES = [
     title: "Fog Breaker", 
     options: CUSTOMIZE_OPTIONS, 
     menu: "specialty coffees"
+  }
+]
+
+export const CLASSIC_COFFEES = [
+  {
+    id: "latte", 
+    title: "Latte", 
+    options: CUSTOMIZE_OPTIONS, 
+    menu: "classic coffees"
+  }, 
+  {
+    id: "americano", 
+    title: "Americano", 
+    options: CUSTOMIZE_OPTIONS, 
+    menu: "classic coffees"
+  }, 
+  {
+    id: "cappuchino", 
+    title: "Cappuchino", 
+    options: CUSTOMIZE_OPTIONS,
+    menu: "classic coffees"
+  }, 
+  {
+    id: "mocha", 
+    title: "Mocha", 
+    options: CUSTOMIZE_OPTIONS, 
+    menu: "classic coffees"
+  }
+]
+
+export const OTHER_DRINKS = [
+  {
+    id: "hot-chocolate", 
+    title: "Hot Chocolate",
+  }, 
+  {
+    id: "thai-iced-tea"
+  }, 
+  {
+    id: "chai latte"
+  }, 
+  {
+    
   }
 ]
