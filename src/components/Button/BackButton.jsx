@@ -2,7 +2,7 @@ import "./Button.css";
 import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 
-const BackButton = ({path}) => {
+const BackButton = ({path, text}) => {
   const navigate = useNavigate();
 
   return(
@@ -13,6 +13,8 @@ const BackButton = ({path}) => {
     >
       {/* <div className="back-button"> */}
         <i className="fa-solid fa-angle-left"/>
+
+        <span>{text}</span>
       {/* </div> */}
     </motion.div>
   )

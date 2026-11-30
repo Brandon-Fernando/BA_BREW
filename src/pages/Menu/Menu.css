@@ -31,7 +31,7 @@
 .menu-list-container{
   display: flex;
   flex-direction: column;
-  margin-top: 3rem;
+  /* margin-top: 3rem; */
   gap: 4rem;
   /* margin-left: -2rem;
   margin-right: -2rem; */
@@ -162,7 +162,7 @@
 }
 
 .title-wrapper{
-  position: absolute;
+  /* position: absolute; */
   /* width: 100%; */
   display: flex;
   align-items: center;
@@ -171,7 +171,7 @@
 }
 
 .title-wrapper img{
-  width: 60%;
+  width: 80%;
 }
 
 .menu-option-title{

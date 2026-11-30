@@ -69,7 +69,7 @@
 import "./Header.css";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { popupScale } from "../../animations/motionVariants";
 
 const Header = ({
@@ -97,16 +97,19 @@ const Header = ({
           onClick={() => navigate("/cart")}
         />
 
-        {cart.length > 0 && (
-          <motion.div 
-            className="cart-num"
-            variants={popupScale}
-            initial="hidden"
-            animate="visible"
-          >
-            <span>{cart.length}</span>
-          </motion.div>
-        )}
+        <AnimatePresence initial={false}>
+          {cart.length > 0 && (
+            <motion.div
+              key={cart.length}
+              className="cart-num"
+              variants={popupScale}
+              initial="hidden"
+              animate="visible"
+            >
+              <span>{cart.length}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
        
       </div>
       

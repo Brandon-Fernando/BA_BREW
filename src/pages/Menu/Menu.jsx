@@ -1,7 +1,9 @@
+import { staggerChildren } from "../../animations/motionVariants";
 import CursiveTitles from "../../components/CursiveTitles/CursiveTitles";
 import CoffeeCards from "../../components/MenuCards/CoffeeCards";
 import MenuList from "./components/MenuList";
 import "./Menu.css";
+import { motion } from "motion/react";
 
 const Menu = () => {
 
@@ -17,7 +19,7 @@ const Menu = () => {
         </div>
         
       </div> */}
-      <img src="/Menu/Menu-Title.png" alt="Menu" className="menu-title"/>
+      <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Menu/Menu-Title.png" alt="Menu" className="menu-title"/>
 
       {/* MENU LIST  */}
       <CoffeeCards />

@@ -49,7 +49,7 @@ const DrinkPage = () => {
 
   return(
     <div className="drink-container">
-      <BackButton path={`/menu/${menuOption}`}/>
+      <BackButton path={`/menu/${menuOption}`} text={"back"}/>
 
       {/* DRINK IMAGE  */}
       <div className="drink-image-wrapper">

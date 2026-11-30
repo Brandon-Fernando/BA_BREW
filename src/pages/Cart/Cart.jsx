@@ -2,8 +2,9 @@ import "./Cart.css"
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { motion } from "framer-motion";
-import { slideUpCart, staggerChildren, staggerContainer } from "../../animations/motionVariants";
+import { slideInFromLeft, slideUpCart, staggerChildren, staggerContainer } from "../../animations/motionVariants";
 import CartItems from "../../components/CartSidebar/components/CartItems";
+import BackButton from "../../components/Button/BackButton";
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -11,12 +12,15 @@ const Cart = () => {
 
   return(
     <div className="cart-page-container">
-      <button
+      {/* <button
        className="exit"
        onClick={() => navigate(-1)}
       >
         <i className="fa-solid fa-x"/>
-      </button>
+      </button> */}
+      <motion.div variants={slideInFromLeft} initial="hidden" animate="visible" className="cart-back">
+        <BackButton path={-1} text={"exit"}/>
+      </motion.div>
 
       <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Cart/Cart.png" alt="Cart" className="cart-page-title"/>
 

@@ -22,13 +22,19 @@ const MenuOption = () => {
 
   return(
     <div className="menu-option-container">
-      <div className="menu-option-header">
+      {/* <div className="menu-option-header">
         <BackButton path={"/menu"}/>
 
         <div className="title-wrapper">
           <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Menu/Specialty.png" alt="Specialty" className="specialty-menu-title"/>
         </div>
-      </div>
+      </div> */}
+        <BackButton path={"/menu"} text={"back"}/>
+
+        <div className="title-wrapper">
+          <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Menu/Specialty.png" alt="Specialty" className="specialty-menu-title"/>
+        </div>
+
       
 
       {/* SPECIALTY DRINKS  */}

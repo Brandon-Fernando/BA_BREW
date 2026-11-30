@@ -68,22 +68,20 @@
 }
 
 .back-button{
-  width: 1.5rem;
-  height: 1.5rem;
+  background-color: #D9A598;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #CA5050;
+  padding: 2px 0.5rem;
+  padding-right: 0.9rem;
   border-radius: 50px;
-  /* box-shadow: 1.5px 1.5px 0px #650000; */
   color: #EADDCA;
-  font-size: 10px;
-  z-index: 1;
-}
-
-.back-button-container span{
   font-family: "Groove";
   text-transform: uppercase;
-  color: #650000;
+  max-width: fit-content;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button span{
   padding-top: 4px;
 }

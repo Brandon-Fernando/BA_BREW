@@ -77,7 +77,10 @@ const Track = () => {
           Search
         </button>
       </div>
-
+      
+      <div className="search-results-wrapper">
+        <SearchResult />
+      </div>
 
       {/* RESULTS  */}
       {searchedOrders.length > 0 && (
@@ -97,6 +100,7 @@ const Track = () => {
               />
             </motion.div>
           ))}
+          
           
         </motion.div>
       )}
