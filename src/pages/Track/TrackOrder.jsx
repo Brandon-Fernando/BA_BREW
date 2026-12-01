@@ -35,7 +35,7 @@ const TrackOrder = () => {
   if (!order) {
     return (
       <div className="track-order-load">
-        <BackButton path="/admin/orders" />
+        <BackButton path="/admin/orders" text={"back"}/>
         <div className="load-track">
           <Loading isLoading={true} text={"loading order"}/>
         </div>
@@ -63,7 +63,7 @@ const TrackOrder = () => {
                     <span className="track-header-sub">Order #671738 • 2 Drinks</span>
                   </div>
                 </div> */}
-      <BackButton path={-1}/>
+      <BackButton path={-1} text={"back"}/>
 
 
       {/* ILLUSTRATION  */}

@@ -7,7 +7,7 @@ import { useCart } from "../../context/CartContext";
 import BackButton from "../../components/Button/BackButton";
 import LoadingAnimation from "../../components/Loading/LoadingAnimation";
 import { AnimatePresence, motion } from "framer-motion";
-import { staggerContainer, staggerChildren, slideUpButton, slideUpCart } from "../../animations/motionVariants";
+import { staggerContainer, staggerChildren, slideUpButton, slideUpCart, slideInFromLeft } from "../../animations/motionVariants";
 import Loading from "../../components/Loading/Loading";
 import OrderPlaced from "./components/OrderPlaced";
 import { createOrder } from "./components/orderService";
@@ -180,7 +180,7 @@ const Checkout = () => {
       >
 
         {/* HEADER  */}
-        <div className="checkout-header">
+        {/* <div className="checkout-header">
           <div className="back-btn" onClick={() => navigate(-1)}>
             <i className="fa-solid fa-x"/>
           </div>
@@ -189,7 +189,13 @@ const Checkout = () => {
             <motion.img variants={staggerChildren} src="/Checkout/Checkout.png" alt="Logo" />
           </div>
           
-        </div>
+        </div> */}
+        <motion.div variants={slideInFromLeft} initial="hidden" animate="visible" className="cart-back">
+          <BackButton path={-1} text={"back"}/>
+        </motion.div>
+
+        <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Checkout/Checkout.png" alt="Cart" className="checkout-title"/>
+
       
        <motion.img variants={staggerChildren} src="/Checkout/Checkout-Illustration.png" alt="Checkout" className="checkout-illustration"/>
 

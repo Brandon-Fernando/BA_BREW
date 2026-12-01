@@ -36,11 +36,9 @@
 }
 
 .checkout-title{
-  /* width: 50vw; */
-  position: absolute;
-  left: 50%;
-  top: -4px;
-  transform: translateX(-50%);
+  width: 65vw;
+  /* max-width: 200px; */
+  
 }
 
 .checkout-title img{
@@ -49,7 +47,6 @@
 
 .checkout-illustration{
   width: 50vw;
-  margin: 1rem 0;
 }
 
 
