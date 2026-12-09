@@ -515,3 +515,15 @@ export const enterExitAni = {
     opacity: 0
   }
 }
+
+
+export const drinkFilter = {
+  active: {
+    backgroundColor: "#650000", 
+    color: "#EADDCA"
+  }, 
+  inactive: {
+    backgroundColor: "#E1D3BF", 
+    color: "#B0887C"
+  }
+}

@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { drinkFilter } from "../../../animations/motionVariants";
+import { Link } from "react-router-dom";
 
 const SPECIALTY_FILTER = [
   { id: "coffee-espresso", label: "Coffee & Espresso" },
@@ -7,7 +10,7 @@ const SPECIALTY_FILTER = [
 
 const temp = [1, 2, 3, 1, 3,1, 23, 12, 13, 2, 134, 3]
 
-const Specialty = () => {
+const Specialty = ({coffeePath, menu}) => {
   const [activeSection, setActiveSection] = useState("coffee-espresso");
   const filterBarRef = useRef(null);
 
@@ -18,8 +21,6 @@ const Specialty = () => {
         .getElementById("matcha")
         .getBoundingClientRect().top;
 
-      // A short Matcha section might reach the bottom of the page
-      // before its heading reaches the filter bar.
       const { scrollHeight } = document.documentElement;
       const atBottom =
         window.scrollY > 0 &&
@@ -46,35 +47,48 @@ const Specialty = () => {
     <div className="specialty-container">
       <nav ref={filterBarRef} className="specialty-filter" aria-label="Drink sections">
         {SPECIALTY_FILTER.map(({ id, label }) => (
-          <button
+          <motion.button
             key={id}
             type="button"
-            className={activeSection === id ? "active" : ""}
+            className="drink-filter-button"
+            variants={drinkFilter}
+            initial="inactive"
+            animate={activeSection === id ? "active" : "inactive"}
             aria-current={activeSection === id ? "location" : undefined}
             onClick={() => {
               document.getElementById(id).scrollIntoView({ behavior: "smooth" });
             }}
           >
             {label}
-          </button>
+          </motion.button>
         ))}
       </nav>
       
       <div className="specialty-scroll">
-    <section id="coffee-espresso" className="specialty-section">
-            <h2>Coffee &amp; Espresso</h2>
-            {/* Render your coffee cards here */}
-            {temp.map((te) => (
-              <div className="tem">
-              
-              </div>
-            ))}
-          </section>
+        <section id="coffee-espresso" className="specialty-section">
+          <span className="specialty-subtitle">Coffee &amp; Espresso</span>
 
-          <section id="matcha" className="specialty-section">
-            <h2>Matcha</h2>
-            {/* Render your matcha cards here */}
-          </section>
+          <div className="drink-menu-card-container">
+            {menu.map((drink, index) => (
+              <Link className="drink-link" to={`/menu/${coffeePath}/${drink.id}`}>  
+                <div className="drink-card-bg-wrapper">
+                  <img src="/Group 176.png" alt="Drink" className="drink-imgs"/>
+                  <div className="drink-card-bg"/>
+                  <div className="drink-shadow"/>
+                </div>
+                
+
+                <span className="drink-title">{drink.title}</span>
+              </Link>
+            ))}
+          </div>
+          
+        </section>
+
+        <section id="matcha" className="specialty-section">
+          <span className="specialty-subtitle">Matcha</span>
+          {/* Render your matcha cards here */}
+        </section>
       </div>
       
     </div>

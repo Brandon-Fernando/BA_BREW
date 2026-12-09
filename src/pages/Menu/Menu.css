@@ -37,22 +37,6 @@
   margin-right: -2rem; */
 }
 
-.drink-link{
-  text-decoration: none;
-  color: inherit;
-  display: block;
-  -webkit-tap-highlight-color: transparent;
-  width: 100%;
-}
-
-.drink-link:focus,
-.drink-link:active,
-.drink-link:visited {
-  text-decoration: none;
-  color: inherit;
-  outline: none;
-}
-
 .drink-card-wrapper{
   display: flex;
   width: 100%;
@@ -102,13 +86,6 @@
   margin-left: 0;
   margin-right: auto;
   align-items: flex-start;
-}
-
-.drink-title{
-  font-family: "Groove";
-  text-transform: uppercase;
-  color: #CA5050;
-  font-size: 20px;
 }
 
 .view-button-wrapper{
@@ -240,8 +217,8 @@
 }
 
 .specialty-container {
-  --header-height: 80px;
-  --filter-height: 48px;
+  /* --header-height: 80px; */
+  --filter-height: 80px;
 
   /* Reserve space for the fixed filter above the first section. */
   padding-top: var(--filter-height);
@@ -251,7 +228,7 @@
 
 .specialty-filter {
   position: fixed;
-  top: 3.8rem;
+  top: 3.9rem;
   left: 2rem;
   right: 2rem;
   z-index: 10;
@@ -260,6 +237,18 @@
   gap: 12px;
   height: var(--filter-height);
   background: #EADDCA;
+  padding-top: 0.5rem;
+}
+
+
+.drink-filter-button{
+  font-family: "Montserrat-Bold";
+  font-size: 12px;
+  border: none;
+  outline: none;
+  padding: 0.5rem;
+  border-radius: 50px;
+  text-decoration: none;
 }
 
 .specialty-filter::after {
@@ -268,21 +257,93 @@
   top: 100%;
   left: 0;
   right: 0;
-  height: 1.5rem;
-  background: linear-gradient(to bottom, #EADDCA, #EADDCA47, transparent);
+  height: 1rem;
+  background: linear-gradient(to bottom, #EADDCA, #eaddca47, transparent);
   pointer-events: none;
 }
 
 .specialty-scroll {
   display: flex;
   flex-direction: column;
+  margin-top: -0.8rem;
+  gap: 2rem;
 }
 
-.specialty-section {
-  scroll-margin-top: calc(var(--header-height) + var(--filter-height) + 16px);
+.specialty-subtitle{
+  font-family: "Chunk";
+  color: #650000;
 }
 
-.specialty-filter button.active {
-  font-weight: 700;
-  text-decoration: underline;
+.drink-menu-card-container{
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(200px, calc((100% - 1rem) / 2)), 1fr)
+  );
+  margin-top: 1rem;
 }
+
+.drink-link{
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.drink-link:focus,
+.drink-link:active,
+.drink-link:visited {
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+
+.drink-card-bg-wrapper{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 10rem;
+}
+
+.drink-imgs{
+  height: 10rem;
+  z-index: 3;
+}
+
+.drink-card-bg{
+  background-color: #E1D3BF;
+  height: 8rem;
+  width: 100%;
+  border-radius: 30px;
+  position: absolute;
+  bottom: 0;
+}
+
+.drink-shadow{
+  position: absolute;
+  width: 60px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.48);
+  z-index: 2;
+  bottom: 0.8rem;
+  left: 40%;
+  border-radius: 100px;
+  filter: blur(10px);
+}
+
+.drink-title{
+  font-family: "Montserrat-Bold";
+  color: #650000;
+  font-size: 10px;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+/* .specialty-section {
+  scroll-margin-top: calc(var(--header-height) + var(--filter-height) + 16px); */
+/* } */

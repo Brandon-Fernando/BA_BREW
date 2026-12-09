@@ -10,7 +10,7 @@ const MenuList = ({coffeePath, menu}) => {
 
   if(coffeePath === "specialty-coffees"){
     return(
-      <Specialty />
+      <Specialty coffeePath={coffeePath} menu={menu}/>
     )
   }
 
