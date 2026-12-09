@@ -19,7 +19,7 @@ const Menu = () => {
         </div>
         
       </div> */}
-      <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Menu/Menu-Title.png" alt="Menu" className="menu-title"/>
+      {/* <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Menu/Menu-Title.png" alt="Menu" className="menu-title"/> */}
 
       {/* MENU LIST  */}
       <CoffeeCards />

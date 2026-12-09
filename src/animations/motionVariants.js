@@ -498,3 +498,20 @@ export const buttonComplete = {
     boxShadow: "2px 2px 0px #650000"
   }
 }
+
+
+// HEADER EXIT ENTER 
+export const enterExitAni = {
+  hidden: {
+    x: -10,
+    opacity: 0
+  }, 
+  visible: {
+    x: 0, 
+    opacity: 1
+  }, 
+  exit: {
+    x: 10, 
+    opacity: 0
+  }
+}

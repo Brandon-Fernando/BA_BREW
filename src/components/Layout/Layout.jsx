@@ -61,7 +61,7 @@ const Layout = () => {
         location.pathname !== "/cart" &&
         location.pathname !== "/checkout" && (
           <Header
-            key={location.pathname}
+            // key={location.pathname}
             menuSidebarOpen={menuSidebarOpen}
             setMenuSidebarOpen={setMenuSidebarOpen}
           />

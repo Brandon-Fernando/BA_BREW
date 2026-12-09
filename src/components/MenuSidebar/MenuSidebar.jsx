@@ -54,15 +54,18 @@ const MenuSidebar = ({onClose}) => {
         <i className="fa-solid fa-x"/>
 
       </div> */}
-      <span 
+      {/* <span 
         className="close-x"
         onClick={() => onClose()}
       >
         X
-      </span>
+      </span> */}
+      <div className="header-btns dark" onClick={() => onClose()}>
+        <i className="fa-solid fa-x"/>
+      </div>
 
       <motion.img 
-        src="/Menu/Stool.png" 
+        src="/Logo/SecondaryLogo.png" 
         alt="" 
         className="main-logo"
         variants={staggerChildren}

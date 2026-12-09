@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4rem;
+  gap: 1rem;
   box-shadow: -10px 10px 10px 6px rgba(0, 0, 0, 0.19);
   
 }
@@ -29,14 +29,25 @@
 
 /* LOGO  */
 .main-logo{
-  width: 50%;
+  width: 30%;
+}
+
+.dark{
+  background-color: #D7C6B1;
+  cursor: pointer;
+  margin-left: auto;
+  -webkit-tap-highlight-color: transparent;
+
 }
 
 .nav-wrapper{
   display: flex;
   flex-direction: column;
-  /* gap: 1.5rem; */
+  justify-content: center;
+  gap: 1rem;
   width: 100%;
+  flex: 1;
+
 }
 
 .nav-button{

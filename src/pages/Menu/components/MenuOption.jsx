@@ -29,11 +29,11 @@ const MenuOption = () => {
           <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Menu/Specialty.png" alt="Specialty" className="specialty-menu-title"/>
         </div>
       </div> */}
-        <BackButton path={"/menu"} text={"back"}/>
+        {/* <BackButton path={"/menu"} text={"back"}/>
 
         <div className="title-wrapper">
           <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Menu/Specialty.png" alt="Specialty" className="specialty-menu-title"/>
-        </div>
+        </div> */}
 
       
 
