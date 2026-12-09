@@ -7,5 +7,37 @@
   position: fixed;
   inset: 0;
   z-index: 98;
-  background-color: rgba(33, 0, 0, 0.6);
+  /* background-color: #EADDCA; */
+  background: transparent;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* .backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+} */
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 48px;
+  pointer-events: none;
+}
+
+.backdrop::before {
+  top: 0;
+  background: linear-gradient(to bottom, #eaddca, transparent);
+}
+
+.backdrop::after {
+  bottom: 0;
+  background: linear-gradient(to top, #eaddca, transparent);
 }

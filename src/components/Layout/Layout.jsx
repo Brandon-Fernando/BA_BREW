@@ -57,7 +57,7 @@ const Layout = () => {
           setCartSidebarOpen={setCartSidebarOpen}
         />
       )} */}
-      {!menuSidebarOpen &&
+      {
         location.pathname !== "/cart" &&
         location.pathname !== "/checkout" && (
           <Header

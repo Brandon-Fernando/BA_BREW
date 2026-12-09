@@ -80,39 +80,70 @@ const Header = ({
 
   
   return(
-    <div className="header-container">
-      {/* MENU */}
-      <div 
-        className="header-menu"
-        onClick={() => setMenuSidebarOpen(true)}
-      >
-        <div className="header-line"/>
-        <div className="header-line"/>
-        <div className="header-line"/>
-      </div>
+    // <div className="header-container">
+    //   {/* MENU */}
+    //   <div 
+    //     className="header-menu"
+    //     onClick={() => setMenuSidebarOpen(true)}
+    //   >
+    //     <div className="header-line"/>
+    //     <div className="header-line"/>
+    //     <div className="header-line"/>
+    //   </div>
 
-      <div className="cart-header-container">
-        <i 
-          className="fa-solid fa-cart-shopping cart-icon"
-          onClick={() => navigate("/cart")}
-        />
+    //   <div className="cart-header-container">
+    //     <i 
+    //       className="fa-solid fa-cart-shopping cart-icon"
+    //       onClick={() => navigate("/cart")}
+    //     />
 
-        <AnimatePresence initial={false}>
-          {cart.length > 0 && (
-            <motion.div
-              key={cart.length}
-              className="cart-num"
-              variants={popupScale}
-              initial="hidden"
-              animate="visible"
-            >
-              <span>{cart.length}</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
+    //     <AnimatePresence initial={false}>
+    //       {cart.length > 0 && (
+    //         <motion.div
+    //           key={cart.length}
+    //           className="cart-num"
+    //           variants={popupScale}
+    //           initial="hidden"
+    //           animate="visible"
+    //         >
+    //           <span>{cart.length}</span>
+    //         </motion.div>
+    //       )}
+    //     </AnimatePresence>
        
-      </div>
+    //   </div>
       
+    // </div>
+    <div className="header-container">
+      <div className="header-logo-title">
+
+      </div>
+
+      <div className="header-cart-menu">
+        <div className="header-btns cart-icon-wrapper">
+          <i className="fa-solid fa-shopping-cart cart-icon"/>
+          <AnimatePresence initial={false}>
+            {cart.length > 0 && (
+              <motion.div
+                key={cart.length}
+                className="cart-num"
+                variants={popupScale}
+                initial="hidden"
+                animate="visible"
+              >
+                <span>{cart.length}</span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div 
+          className="header-btns"
+          onClick={() => setMenuSidebarOpen(true)}
+        >
+          <i className="fa-solid fa-bars"/>
+        </div>
+      </div>
     </div>
   )
  
