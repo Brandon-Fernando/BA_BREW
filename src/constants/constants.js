@@ -45,7 +45,7 @@ export const SPECIALTY_COFFEES = [
     id: "vanilla",
     title: "Vanilla", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" //regular picture
   }, 
   // {
   //   id: "pumpkin-spiced",
@@ -63,44 +63,44 @@ export const SPECIALTY_COFFEES = [
     id: "coconut", 
     title: "Coconut", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
   }, 
   {
     id: "french-toast",
     title: "Maple Cinnamon", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" //picture w/ maple cinnamon cold foam(cinnamon)
   }, 
   {
     id: "cookie-butter",
     title: "Cookie Butter", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
   {
     id:"gingerbread", 
     title: "Gingerbread", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" //cold foam with gingerbread crumbs?
   },
   {
     id: "salted-caramel", 
     title: "Salted Caramel", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" // regular picture but smear caramel 
 
   }, 
   {
     id: "blueberry", 
     title: "Blueberry", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" //smear blueberry syrup with cold foam 
   },
   { 
     id: "fog-breaker", 
     title: "Fog Breaker", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    menu: "specialty coffees" //regular picture
   }
 ]
 
