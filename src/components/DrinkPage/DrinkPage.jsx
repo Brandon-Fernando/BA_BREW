@@ -4,12 +4,12 @@ import { useOutletContext, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { drinkBgSlide, drinkSlide, slideUpButton } from "../../animations/motionVariants";
 import Customize from "./components/Customize";
-import { SPECIALTY_COFFEES } from "../../constants/constants";
+import { SPECIALTY_LATTES } from "../../constants/constants";
 import { useState } from "react";
 import { useCart } from "../../context/CartContext";
 
 const MENU_TYPE = {
-  "specialty-coffees": SPECIALTY_COFFEES,
+  "specialty-lattes": SPECIALTY_LATTES,
 }
 
 const DrinkPage = () => {
@@ -49,8 +49,6 @@ const DrinkPage = () => {
 
   return(
     <div className="drink-container">
-      <BackButton path={`/menu/${menuOption}`} text={"back"}/>
-
       {/* DRINK IMAGE  */}
       <div className="drink-image-wrapper">
         <motion.div 

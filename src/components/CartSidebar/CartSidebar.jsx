@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { sidebarSlide, slideUpButton } from "../../animations/motionVariants";
+import { menuSidebarSlide, sidebarSlide, slideUpButton } from "../../animations/motionVariants";
 import "./CartSidebar.css";
 import CursiveTitles from "../CursiveTitles/CursiveTitles";
 import CartItems from "./components/CartItems";
@@ -19,7 +19,7 @@ const CartSidebar = ({onClose}) => {
 	return(
 		<motion.aside
 			className="cart-sidebar-container"
-			variants={sidebarSlide}
+			variants={menuSidebarSlide}
 			initial="hidden"
 			animate="visible"
 			exit="exit"

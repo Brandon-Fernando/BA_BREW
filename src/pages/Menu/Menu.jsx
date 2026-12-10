@@ -7,35 +7,35 @@ import MenuList from "./components/MenuList";
 import Specialty from "./components/Specialty";
 import "./Menu.css";
 import { motion } from "motion/react";
-import { SPECIALTY_COFFEES } from "../../constants/constants";
+import { SPECIALTY_LATTES } from "../../constants/constants";
 
 const MENU_CATEGORIES = [
   {
     label: "Specialty Lattes", 
-    key: "specialty",
+    key: "specialty-lattes",
     lightImg: "/MenuCategories/specialty-light.png", 
     darkImg: "/MenuCategories/specialty-dark.png"
   }, 
   {
     label: "Classic Coffees", 
-    key: "classic",
+    key: "classic-coffees",
     lightImg: "/MenuCategories/classic-light.png", 
     darkImg: "/MenuCategories/classic-dark.png"
   }, 
   {
     label: "Other Drinks", 
-    key: "other",
+    key: "other-drinks",
     lightImg: "/MenuCategories/other-light.png", 
     darkImg: "/MenuCategories/other-dark.png"
   }
 ];
 
 const MENU_TYPE = {
-  "specialty": SPECIALTY_COFFEES,
+  "specialty-lattes": SPECIALTY_LATTES,
 }
 
 const Menu = () => {
-  const [chosenCategory, setChosenCategory] = useState("specialty");
+  const [chosenCategory, setChosenCategory] = useState("specialty-lattes");
   const menu = MENU_TYPE[chosenCategory]
 
   return(
@@ -46,7 +46,7 @@ const Menu = () => {
       {/* MENU CATEGORIES  */}
       <MenuCategories chosenCategory={chosenCategory} setChosenCategory={setChosenCategory} categories={MENU_CATEGORIES}/>
 
-      <Specialty menu={menu}/>
+      <Specialty path={chosenCategory} menu={menu}/>
     </div>
   )
 }

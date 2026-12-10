@@ -7,6 +7,7 @@
   align-items: center;
   overflow-y: auto;
   overflow: visible;
+  gap: 0.5;
 }
 
 /* MENU TITLE  */
@@ -257,19 +258,19 @@
   position: absolute;
 }
 
-.category-img.specialty{
+.category-img.specialty-lattes{
   width: 7rem;
   bottom: -3rem;
   right: 0.5rem;
 }
 
-.category-img.classic{
+.category-img.classic-coffees{
   width: 9rem;
   bottom: -2rem;
   right: 0rem;
 }
 
-.category-img.other{
+.category-img.other-drinks{
   width: 9rem;
   bottom: -3rem;
   right: 0rem;
@@ -282,7 +283,7 @@
   --filter-height: 80px;
 
   /* Reserve space for the fixed filter above the first section. */
-  padding-top: var(--filter-height);
+  /* padding-top: var(--filter-height); */
   width: 100%;
 }
 
@@ -290,7 +291,7 @@
 
 .specialty-filter {
   /* position: fixed; */
-  top: 18rem;
+  /* top: 18rem; */
   left: 2rem;
   right: 2rem;
   z-index: 10;
@@ -300,6 +301,7 @@
   height: var(--filter-height);
   background: #EADDCA;
   padding-top: 0.5rem;
+  padding-bottom: 1rem;
 }
 
 
@@ -311,6 +313,8 @@
   padding: 0.5rem;
   border-radius: 50px;
   text-decoration: none;
+  background-color: #E1D3BF;
+  color: #B0887C;
 }
 
 /* .specialty-filter::after {
@@ -327,7 +331,7 @@
 .specialty-scroll {
   display: flex;
   flex-direction: column;
-  margin-top: -0.8rem;
+  /* margin-top: -0.8rem; */
   gap: 2rem;
 }
 

@@ -7,24 +7,25 @@ import { enterExitAni, popupScale } from "../../animations/motionVariants";
 const titlesByPath = {
   "/": "Home",
   "/menu": "Menu",
-  "/menu/specialty-coffees": "Specialty Lattes",
+  "/menu/specialty-lattes": "Specialty Lattes",
   "/cart": "Your Cart",
   "/checkout": "Checkout",
 };
 
 const Header = ({
-  setMenuSidebarOpen
+  setMenuSidebarOpen, 
+  setCartSidebarOpen
 }) => {
   const navigate = useNavigate();
   const { cart } = useCart();
   const { pathname } = useLocation();
-  const specialtyMatch = useMatch("/menu/specialty-coffees/*");
-  const titlePath = specialtyMatch ? "/menu/specialty-coffees" : pathname;
+  const specialtyMatch = useMatch("/menu/specialty-lattes/*");
+  const titlePath = specialtyMatch ? "/menu/specialty-lattes" : pathname;
   const title = titlesByPath[titlePath];
 
   const segments = pathname.split("/").filter(Boolean);
   const isSubpage = segments.length > 1;
-  const parentPath = `/${segments.slice(0, -1).join("/")}`;
+  const parentPath = `/${segments.slice(0, -2).join("/")}`;
   
   return(
     <div className="header-container">
@@ -62,7 +63,7 @@ const Header = ({
     </div>
 
       <div className="header-cart-menu">
-        <div onClick={() => navigate("/cart")} className="header-btns cart-icon-wrapper">
+        <div onClick={() => setCartSidebarOpen(true)} className="header-btns cart-icon-wrapper">
           <i className="fa-solid fa-shopping-cart cart-icon"/>
           <AnimatePresence initial={false}>
             {cart.length > 0 && (

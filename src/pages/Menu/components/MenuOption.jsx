@@ -2,14 +2,14 @@ import { useParams } from "react-router-dom";
 import BackButton from "../../../components/Button/BackButton";
 import MenuList from "./MenuList";
 import CursiveTitles from "../../../components/CursiveTitles/CursiveTitles";
-import { SPECIALTY_COFFEES } from "../../../constants/constants";
+import { SPECIALTY_LATTES } from "../../../constants/constants";
 import { motion } from "motion/react";
 import { staggerChildren } from "../../../animations/motionVariants";
 import { useLayoutEffect } from "react";
 
 
 const MENU_TYPE = {
-  "specialty-coffees": SPECIALTY_COFFEES,
+  "specialty-coffees": SPECIALTY_LATTES,
 }
 
 const MenuOption = () => {

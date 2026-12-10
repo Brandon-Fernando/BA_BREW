@@ -10,7 +10,7 @@ const SPECIALTY_FILTER = [
 
 const temp = [1, 2, 3, 1, 3,1, 23, 12, 13, 2, 134, 3]
 
-const Specialty = ({ menu}) => {
+const Specialty = ({path, menu}) => {
   const [activeSection, setActiveSection] = useState("coffee-espresso");
   const filterBarRef = useRef(null);
 
@@ -51,9 +51,9 @@ const Specialty = ({ menu}) => {
             key={id}
             type="button"
             className="drink-filter-button"
-            variants={drinkFilter}
-            initial="inactive"
-            animate={activeSection === id ? "active" : "inactive"}
+            // variants={drinkFilter}
+            // initial="inactive"
+            // animate={activeSection === id ? "active" : "inactive"}
             aria-current={activeSection === id ? "location" : undefined}
             onClick={() => {
               document.getElementById(id).scrollIntoView({ behavior: "smooth" });
@@ -69,25 +69,47 @@ const Specialty = ({ menu}) => {
           <span className="specialty-subtitle">Coffee &amp; Espresso</span>
 
           <div className="drink-menu-card-container">
-            {menu.map((drink, index) => (
-              <Link className="drink-link" to={`/menu/${drink.id}`}>  
-                <div className="drink-card-bg-wrapper">
-                  <img src="/Group 176.png" alt="Drink" className="drink-imgs"/>
-                  <div className="drink-card-bg"/>
-                  <div className="drink-shadow"/>
-                </div>
-                
-
-                <span className="drink-title">{drink.title}</span>
-              </Link>
-            ))}
+            {menu
+              .filter((drink) => drink.type === "espresso")
+              .map((drink) => (
+                <Link
+                  key={drink.id}
+                  className="drink-link"
+                  to={`/menu/${path}/${drink.id}`}
+                >
+                  <div className="drink-card-bg-wrapper">
+                    <img src="/Group 176.png" alt="" className="drink-imgs" />
+                    <div className="drink-card-bg" />
+                    <div className="drink-shadow" />
+                  </div>
+                  <span className="drink-title">{drink.title}</span>
+                </Link>
+              ))}
           </div>
           
         </section>
 
         <section id="matcha" className="specialty-section">
           <span className="specialty-subtitle">Matcha</span>
-          {/* Render your matcha cards here */}
+          
+          <div className="drink-menu-card-container">
+            {menu
+              .filter((drink) => drink.type === "matcha")
+              .map((drink) => (
+                <Link
+                  key={drink.id}
+                  className="drink-link"
+                  to={`/menu/${path}/${drink.id}`}
+                >
+                  <div className="drink-card-bg-wrapper">
+                    <img src="/Group 176.png" alt="" className="drink-imgs" />
+                    <div className="drink-card-bg" />
+                    <div className="drink-shadow" />
+                  </div>
+                  <span className="drink-title">{drink.title}</span>
+                </Link>
+              ))}
+          </div>
         </section>
       </div>
       

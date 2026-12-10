@@ -60,6 +60,7 @@ const Layout = () => {
 
          <Header
             // key={location.pathname}
+            setCartSidebarOpen={setCartSidebarOpen}
             menuSidebarOpen={menuSidebarOpen}
             setMenuSidebarOpen={setMenuSidebarOpen}
           />
@@ -86,6 +87,23 @@ const Layout = () => {
 
             <MenuSidebar 
               onClose={() => setMenuSidebarOpen(false)}
+            />
+          </>
+        )}
+
+        {cartSidebarOpen && (
+          <>
+            <motion.div 
+              className="backdrop"
+              onClick={() => setMenuSidebarOpen(false)}
+              variants={backdropFade}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+            />
+
+            <CartSidebar 
+              onClose={() => setCartSidebarOpen(false)}
             />
           </>
         )}

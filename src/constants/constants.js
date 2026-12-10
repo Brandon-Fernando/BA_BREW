@@ -8,9 +8,9 @@ const COLD_FOAM = [
 	"Maple Cinnamon", 
 	"Caramel", 
   "Coconut", 
-  "Pumpkin Spiced", 
   "Cookie Butter", 
-  "Gingerbread"
+  "Gingerbread",
+  "Teddy Graham"
 ];
 const DAIRY = [
   "Whole Milk", 
@@ -40,69 +40,102 @@ export const CUSTOMIZE_OPTIONS = [
   }
 ]
 
-export const SPECIALTY_COFFEES = [
+export const SPECIALTY_LATTES = [
   {
-    id: "vanilla",
-    title: "Vanilla", 
+    id: "vanilla-latte",
+    title: "Vanilla Latte", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees" //regular picture
-  }, 
-  // {
-  //   id: "pumpkin-spiced",
-  //   title: "Pumpkin Spiced", 
-  //   options: CUSTOMIZE_OPTIONS, 
-  //   menu: "specialty coffees"
-  // }, 
-  {
-    id: "banana-bread", 
-    title: "Banana Bread", 
-    options: CUSTOMIZE_OPTIONS, 
-    menu: "specialty coffees"
+    type: "espresso",
+    menu: "specialty coffees", //regular picture
   },
   {
-    id: "coconut", 
-    title: "Coconut", 
+    id: "coconut-latte", 
+    title: "Coconut Latte", 
     options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Coconut",
+    type: "espresso",
     menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
   }, 
   {
-    id: "french-toast",
-    title: "Maple Cinnamon", 
+    id: "maple-cinnamon-latte",
+    title: "Maple Cinnamon Latte", 
     options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Maple Cinnamon",
+    type: "espresso",
     menu: "specialty coffees" //picture w/ maple cinnamon cold foam(cinnamon)
   }, 
   {
     id: "cookie-butter",
     title: "Cookie Butter", 
     options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Cookie Butter",
+    type: "espresso",
     menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
   {
-    id:"gingerbread", 
-    title: "Gingerbread", 
+    id:"gingerbread-latte", 
+    title: "Gingerbread Latte", 
     options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Gingerbread",
+    type: "espresso",
     menu: "specialty coffees" //cold foam with gingerbread crumbs?
   },
   {
-    id: "salted-caramel", 
-    title: "Salted Caramel", 
+    id: "salted-caramel-latte", 
+    title: "Salted Caramel Latte", 
     options: CUSTOMIZE_OPTIONS, 
+    type: "espresso",
     menu: "specialty coffees" // regular picture but smear caramel 
 
   }, 
   {
-    id: "blueberry", 
-    title: "Blueberry", 
+    id: "blueberry latte", 
+    title: "Blueberry Latte", 
     options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Blueberry",
+    type: "espresso",
     menu: "specialty coffees" //smear blueberry syrup with cold foam 
   },
   { 
-    id: "fog-breaker", 
-    title: "Fog Breaker", 
+    id: "teddy-graham-latte", 
+    title: "Teddy Graham Latte", 
+    defaultColdFoam: "Teddy Graham",
     options: CUSTOMIZE_OPTIONS, 
+    type: "espresso",
     menu: "specialty coffees" //regular picture
-  }
+  }, 
+  {
+    id: "spanish-latte", 
+    title: "Spanish Latte", 
+    options: CUSTOMIZE_OPTIONS, 
+    type: "espresso",
+    menu: "spcialty coffees"
+  }, 
+  {
+    id: "strawberry-matcha", 
+    title: "Strawberry Matcha", 
+    type: "matcha", 
+    menu: "specialty coffees", 
+  },
+  {
+    id: "coconut-matcha", 
+    title: "Coconut Matcha", 
+    type: "matcha", 
+    menu: "specialty coffees", 
+  },
+  {
+    id: "vanilla-matcha", 
+    title: "Vanilla Matcha", 
+    type: "matcha", 
+    menu: "specialty coffees", 
+  },
 ]
+
+// MATCHAS 
+// matcha
+// coconut 
+// strawbery
+// vanilla
 
 export const CLASSIC_COFFEES = [
   {
