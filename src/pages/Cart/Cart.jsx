@@ -18,11 +18,11 @@ const Cart = () => {
       >
         <i className="fa-solid fa-x"/>
       </button> */}
-      <motion.div variants={slideInFromLeft} initial="hidden" animate="visible" className="cart-back">
+      {/* <motion.div variants={slideInFromLeft} initial="hidden" animate="visible" className="cart-back">
         <BackButton path={-1} text={"exit"}/>
       </motion.div>
 
-      <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Cart/Cart.png" alt="Cart" className="cart-page-title"/>
+      <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Cart/Cart.png" alt="Cart" className="cart-page-title"/> */}
 
       {cart.length > 0 ? (
         <CartItems 
@@ -46,9 +46,9 @@ const Cart = () => {
         </motion.div>
       )}
 
-      <div className="cart-button-wrapper">
+      <div className="footer">
         <motion.button 
-          className="cart-btn button red"
+          className="drink-button button red"
           onClick={() => cart.length > 0
             ? navigate("/checkout")
             : navigate("/menu")

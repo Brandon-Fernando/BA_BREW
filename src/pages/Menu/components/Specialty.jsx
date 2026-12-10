@@ -10,7 +10,7 @@ const SPECIALTY_FILTER = [
 
 const temp = [1, 2, 3, 1, 3,1, 23, 12, 13, 2, 134, 3]
 
-const Specialty = ({coffeePath, menu}) => {
+const Specialty = ({ menu}) => {
   const [activeSection, setActiveSection] = useState("coffee-espresso");
   const filterBarRef = useRef(null);
 
@@ -70,7 +70,7 @@ const Specialty = ({coffeePath, menu}) => {
 
           <div className="drink-menu-card-container">
             {menu.map((drink, index) => (
-              <Link className="drink-link" to={`/menu/${coffeePath}/${drink.id}`}>  
+              <Link className="drink-link" to={`/menu/${drink.id}`}>  
                 <div className="drink-card-bg-wrapper">
                   <img src="/Group 176.png" alt="Drink" className="drink-imgs"/>
                   <div className="drink-card-bg"/>

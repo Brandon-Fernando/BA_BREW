@@ -1,7 +1,7 @@
 .menu-container{
   width: 100%;
   min-height: 100dvh;
-  padding: 4rem 2rem 4rem 2rem;
+  padding: 5.4rem 2rem 4rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -215,20 +215,82 @@
   height: 5rem;
   background-color: green;
 }
+/* .specialty-section {
+  scroll-margin-top: calc(var(--header-height) + var(--filter-height) + 16px); */
+/* } */
 
+
+/* ===== MENU CATEGORIES =====  */
+.menu-categories-container {
+  display: flex;
+  align-self: stretch;
+  flex-wrap: nowrap;
+  gap: 1rem;
+
+  width: auto;
+  min-width: 0;
+  margin-inline: -2rem;
+  padding-inline: 2rem;
+
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.menu-categories-container::-webkit-scrollbar {
+  display: none;
+}
+
+.category-card{
+  /* width: 30rem; */
+  flex: 0 0 12rem;
+  border-radius: 30px;
+  position: relative;
+  padding: 1rem;
+  font-family: "Chunk";
+  text-transform: uppercase;
+  display: flex;
+  height: 10rem;
+  overflow: hidden;
+}
+
+
+.category-img{
+  position: absolute;
+}
+
+.category-img.specialty{
+  width: 7rem;
+  bottom: -3rem;
+  right: 0.5rem;
+}
+
+.category-img.classic{
+  width: 9rem;
+  bottom: -2rem;
+  right: 0rem;
+}
+
+.category-img.other{
+  width: 9rem;
+  bottom: -3rem;
+  right: 0rem;
+}
+
+
+/* ===== SPECIALTY LATTES ======  */
 .specialty-container {
   /* --header-height: 80px; */
   --filter-height: 80px;
 
   /* Reserve space for the fixed filter above the first section. */
   padding-top: var(--filter-height);
+  width: 100%;
 }
 
 
 
 .specialty-filter {
-  position: fixed;
-  top: 3.9rem;
+  /* position: fixed; */
+  top: 18rem;
   left: 2rem;
   right: 2rem;
   z-index: 10;
@@ -251,7 +313,7 @@
   text-decoration: none;
 }
 
-.specialty-filter::after {
+/* .specialty-filter::after {
   content: "";
   position: absolute;
   top: 100%;
@@ -260,7 +322,7 @@
   height: 1rem;
   background: linear-gradient(to bottom, #EADDCA, #eaddca47, transparent);
   pointer-events: none;
-}
+} */
 
 .specialty-scroll {
   display: flex;
@@ -344,6 +406,3 @@
   text-align: center;
   margin-top: 0.5rem;
 }
-/* .specialty-section {
-  scroll-margin-top: calc(var(--header-height) + var(--filter-height) + 16px); */
-/* } */

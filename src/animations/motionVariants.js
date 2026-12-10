@@ -527,3 +527,30 @@ export const drinkFilter = {
     color: "#B0887C"
   }
 }
+
+export const menuCategory = {
+  active: {
+    backgroundColor: "#650000", 
+    color: "#EADDCA"
+  }, 
+  inactive: {
+    backgroundColor: "#E1D3BF", 
+    color: "#650000"
+  }
+}
+
+export const imgChange = {
+  hidden: {
+    opacity: 0
+  }, 
+  visible: {
+    opacity: 1, 
+    transition: {
+      duration: 0.4, 
+      ease: "easeInOut"
+    }
+  }, 
+  exit: {
+    opacity: 0
+  }
+}

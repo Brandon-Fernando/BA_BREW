@@ -44,10 +44,11 @@ const Header = ({
                 <i className="fa-solid fa-angle-left"/>
               </div>
             ) : (
-              <img
+              <motion.img
                 src="/Logo/SecondaryLogo.png"
                 alt="Secondary Logo"
                 className="header-logo"
+                onClick={() => navigate("/")}
               />
             )}
            

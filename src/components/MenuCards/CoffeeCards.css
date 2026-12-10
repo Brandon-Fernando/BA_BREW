@@ -1,6 +1,7 @@
 .cards {
   /* width: min(90vw, 780px); */
   width: 100%;
+  max-width: 400px;
   margin-inline: auto;
   margin-top: 2rem;
   /* container-type: inline-size; */
