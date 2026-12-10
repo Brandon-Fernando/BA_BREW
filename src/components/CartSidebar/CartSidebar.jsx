@@ -11,6 +11,8 @@ const CartSidebar = ({onClose}) => {
   const navigate = useNavigate();
   const { cart, updateQuantity, removeFromCart } = useCart();
 
+  const cartLength = cart.length;
+
   const handleCheckoutClick = () => {
     onClose();
     navigate("/checkout")
@@ -26,16 +28,18 @@ const CartSidebar = ({onClose}) => {
 		>
 
 			{/* TITLE  */}
-			<div className="cart-title">
-				<span>cart</span>
-				
-				<div className="cursive-cart">
-					<CursiveTitles type="cart"/>
-				</div>
-
+			<div className="cart-title-wrapper">
+        <div className="cart-title-logo-wrapper">
+          <img src="/Logo/SecondaryLogo.png" alt="Logo" className="cart-title-logo"/>
+          <div className="header-break" />
+          <span className="cart-title">Cart {cart.length > 0 ? `(${cart.length})` : ""}</span>
+        </div>
         
-				
-			</div>
+
+        <div onClick={() => onClose()} className="header-btns cart-btns">
+          <i className="fa-solid fa-x"/>
+        </div>
+      </div>
 
       {cart.length > 0 ? (
         <CartItems 
@@ -45,7 +49,7 @@ const CartSidebar = ({onClose}) => {
         />
       ) : (
         <div>
-
+          
         </div>
       )}
      

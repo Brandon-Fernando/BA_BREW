@@ -190,12 +190,6 @@ const Checkout = () => {
           </div>
           
         </div> */}
-        <motion.div variants={slideInFromLeft} initial="hidden" animate="visible" className="cart-back">
-          <BackButton path={-1} text={"back"}/>
-        </motion.div>
-
-        <motion.img variants={staggerChildren} initial="hidden" animate="visible" src="/Checkout/Checkout.png" alt="Cart" className="checkout-title"/>
-
       
        <motion.img variants={staggerChildren} src="/Checkout/Checkout-Illustration.png" alt="Checkout" className="checkout-illustration"/>
 
@@ -245,9 +239,9 @@ const Checkout = () => {
             className="checkout-button button red"
             onClick={() => handlePlaceOrder()}
             // onClick={handleTestSms}
-            variants={slideUpCart}
-            initial="hidden"
-            animate="visible"
+            // variants={slideUpCart}
+            // initial="hidden"
+            // animate="visible"
           >
             place order
           </motion.button>

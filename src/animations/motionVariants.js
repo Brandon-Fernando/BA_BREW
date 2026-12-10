@@ -314,7 +314,7 @@ export const slideUpButton = {
 
 export const slideUpCart = {
   hidden: {
-    y: 100, 
+    y: 50, 
   }, 
   visible: {
     y: 0, 

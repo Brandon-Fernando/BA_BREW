@@ -15,23 +15,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  /* gap: 1rem; */
   box-shadow: -10px 10px 10px 6px rgba(0, 0, 0, 0.19);
     /* gap: 1rem; */
 }
 
 /* ===== TITLE =====  */
-.cart-title{
-    font-family: "Chunk";
-    color: #CA5050;
-    text-transform: uppercase;
-    font-size: 3.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    width: 100%;
-}
 
 .cursive-cart{
     position: absolute;
@@ -39,7 +28,18 @@
     transform: translateY(-50%);
 }
 
-.cart-title::before{
+.cart-title-wrapper{
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: auto;
+  padding: 0 0 0.5rem 0;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-title-wrapper::before{
   content: "";
   position: absolute;
   left: 0; 
@@ -50,17 +50,125 @@
   background: linear-gradient(
     to top,
     rgb(234 221 202 / 0) 0%,
-    #EADDCA 50%
+    #E1D3BF 50%
   );
 }
 
+.cart-title-logo-wrapper{
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
 
+.cart-title-logo{
+  width: auto;
+  height: 2rem;
+}
 
+.cart-title{
+  font-family: "Chunk";
+  color: #650000;
+  padding-top: 4px;
+  font-size: 12px;
+}
 
+.cart-btns{
+  margin-left: auto;
+  background-color: #D7C6B1;
+}
 
 
 /* CART ITEMS  */
 .cart-items-container{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.cart-items-container::-webkit-scrollbar {
+  display: none;
+}
+
+.cart-item-wrapper{
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cart-item-img{
+  width: 4rem;
+  height: 4rem;
+  border-radius: 10px;
+  background-color: #EADDCA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.cart-item-drink{
+  width: 2rem;
+}
+
+.cart-drink-info{
+  display: flex;
+  flex-direction: column;
+  /* gap: 0.5rem; */
+  flex: 1;
+}
+
+.cart-drink-name{
+  font-family: "Montserrat-Bold";
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.cart-customization{
+  font-family: "Montserrat";
+  font-size: 9px;  
+  text-transform: capitalize;
+  margin-top: 0;
+}
+
+.cart-qty-wrapper{
+  padding: 0.3rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  height: 100%;
+  background-color: #EADDCA;
+  border-radius: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.plus-minus{
+  width: 20px;
+  height: 20px;
+  background-color: #650000;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #EADDCA;
+  font-size: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.qty{
+  font-family: "Montserrat-Bold";
+  font-size: 10px;
+  padding: 2px;
+}
+
+/* .cart-items-container{
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -69,7 +177,7 @@
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  /* padding-top: 1.5rem; */
+  padding-top: 1.5rem;
   padding-bottom: 3rem;
 }
 
@@ -167,7 +275,7 @@
   font-family: "Groove";
   line-height: 0.9;
   padding-top: 2px;
-}
+} */
 
 .cart-button-wrapper{
   display: flex;
@@ -198,6 +306,6 @@
   background: linear-gradient(
     to bottom,
     rgb(234 221 202 / 0) 0%,
-    #EADDCA 90%
+    #E1D3BF 90%
   );
 }

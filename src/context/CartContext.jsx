@@ -30,14 +30,22 @@ export const CartProvider = ({children}) => {
   }
 
   // UPDATE QUANTITY 
-  const updateQuantity = (id, quantity) => {
-    setCart((prev) => 
-      prev.map((item) => (
-        item.cartItem === id
-        ? {...item, quantity}
-        : item
-    )))
-  }
+  // const updateQuantity = (id, quantity) => {
+  //   setCart((prev) => 
+  //     prev.map((item) => (
+  //       item.cartItem === id
+  //       ? {...item, quantity}
+  //       : item
+  //   )))
+  // }
+
+  const updateQuantity = (cartItemId, quantity) => {
+  setCart((prev) =>
+    prev.map((item) =>
+      item.cartItemId === cartItemId ? { ...item, quantity } : item
+    )
+  );
+};
 
   const removeFromCart = (id) => {
     setCart((prev) => 

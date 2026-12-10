@@ -62,14 +62,10 @@
               background-color 0.25s ease-out;
 }
 
-.input-text::placeholder{
-  color: #68544B;
-  opacity: 0.6;
-}
 
 .input-text:focus{
   outline: none;
-  border: 2px solid #8A796E;
+  border: 2px solid #B0887C;
 }
 
 .search-btn{
