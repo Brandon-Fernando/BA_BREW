@@ -6,9 +6,8 @@ import { Link } from "react-router-dom";
 const SPECIALTY_FILTER = [
   { id: "coffee-espresso", label: "Coffee & Espresso" },
   { id: "matcha", label: "Matcha" },
+  { id: "chai", label: "Chai" }
 ];
-
-const temp = [1, 2, 3, 1, 3,1, 23, 12, 13, 2, 134, 3]
 
 const Specialty = ({path, menu}) => {
   const [activeSection, setActiveSection] = useState("coffee-espresso");
@@ -91,6 +90,29 @@ const Specialty = ({path, menu}) => {
 
         <section id="matcha" className="specialty-section">
           <span className="specialty-subtitle">Matcha</span>
+          
+          <div className="drink-menu-card-container">
+            {menu
+              .filter((drink) => drink.type === "matcha")
+              .map((drink) => (
+                <Link
+                  key={drink.id}
+                  className="drink-link"
+                  to={`/menu/${path}/${drink.id}`}
+                >
+                  <div className="drink-card-bg-wrapper">
+                    <img src="/Group 176.png" alt="" className="drink-imgs" />
+                    <div className="drink-card-bg" />
+                    <div className="drink-shadow" />
+                  </div>
+                  <span className="drink-title">{drink.title}</span>
+                </Link>
+              ))}
+          </div>
+        </section>
+
+        <section id="chai" className="specialty-section">
+          <span className="specialty-subtitle">Chai</span>
           
           <div className="drink-menu-card-container">
             {menu

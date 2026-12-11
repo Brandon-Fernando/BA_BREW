@@ -64,7 +64,9 @@ const DrinkPage = () => {
           initial="hidden"
           animate="visible"
         >
-          <img src="/Coffee.png" alt="" className="drink-image"/>
+          <img src="/Group 178.png" alt="" className="drink-image"/>
+
+          <div className="main-drink-shadow"/>
         </motion.div>
       </div>
 
@@ -85,7 +87,7 @@ const DrinkPage = () => {
       {/* FOOTER  */}
       <div
         className="footer"
-        style={{ visibility: overlayOpen ? "hidden" : "visible" }}
+        // style={{ visibility: overlayOpen ? "hidden" : "visible" }}
       >
         <motion.button 
           className="drink-button button red"

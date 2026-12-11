@@ -1,3 +1,4 @@
+import { title } from "motion/react-client";
 
 const ESPRESSO = ["1 shot", "2 shots"];
 const TYPE = ["iced", "hot"];
@@ -81,6 +82,14 @@ export const SPECIALTY_LATTES = [
     menu: "specialty coffees" //cold foam with gingerbread crumbs?
   },
   {
+    id: "tiramisu-latte", 
+    title: "Tiramisu Latte", 
+    options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Tiramisu", 
+    type: "espresso", 
+    menu: "specialty coffees"
+  },
+  {
     id: "salted-caramel-latte", 
     title: "Salted Caramel Latte", 
     options: CUSTOMIZE_OPTIONS, 
@@ -112,23 +121,29 @@ export const SPECIALTY_LATTES = [
     menu: "spcialty coffees"
   }, 
   {
-    id: "strawberry-matcha", 
-    title: "Strawberry Matcha", 
+    id: "strawberry-matcha-latte", 
+    title: "Strawberry Matcha Latte", 
     type: "matcha", 
     menu: "specialty coffees", 
   },
   {
-    id: "coconut-matcha", 
-    title: "Coconut Matcha", 
+    id: "coconut-matcha-latte", 
+    title: "Coconut Matcha Latte", 
     type: "matcha", 
     menu: "specialty coffees", 
   },
   {
-    id: "vanilla-matcha", 
-    title: "Vanilla Matcha", 
+    id: "vanilla-matcha-latte", 
+    title: "Vanilla Matcha Latte", 
     type: "matcha", 
     menu: "specialty coffees", 
   },
+  { 
+    id: "chai-latte", 
+    title: "Chai Latte", 
+    type: "chai", 
+    menu: "speicalty coffees"
+  }
 ]
 
 // MATCHAS 
@@ -151,8 +166,8 @@ export const CLASSIC_COFFEES = [
     menu: "classic coffees"
   }, 
   {
-    id: "cappuchino", 
-    title: "Cappuchino", 
+    id: "cappuccino", 
+    title: "Cappuccino", 
     options: CUSTOMIZE_OPTIONS,
     menu: "classic coffees"
   }, 
@@ -170,12 +185,7 @@ export const OTHER_DRINKS = [
     title: "Hot Chocolate",
   }, 
   {
-    id: "thai-iced-tea"
+    id: "thai-iced-tea", 
+    title: "Thai Iced Tea"
   }, 
-  {
-    id: "chai latte"
-  }, 
-  {
-    
-  }
 ]

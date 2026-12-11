@@ -4,15 +4,9 @@ import { motion } from "framer-motion";
 import { staggerContainer, wrapperSlide, slideInFromRight, slideInFromLeft } from "../../../animations/motionVariants";
 import Specialty from "./Specialty";
 
-const temp = [1, 2, 3, 4]
 
-const MenuList = ({coffeePath, menu}) => {
 
-  if(coffeePath === "specialty-coffees"){
-    return(
-      <Specialty coffeePath={coffeePath} menu={menu}/>
-    )
-  }
+const MenuList = ({path, menu}) => {
 
   return (
     // <motion.div 
@@ -55,7 +49,22 @@ const MenuList = ({coffeePath, menu}) => {
     // </motion.div>
 
     <motion.div className="menu-list-container">
-
+      <div className="drink-menu-card-container">
+        {menu.map((drink) => (
+            <Link
+              key={drink.id}
+              className="drink-link"
+              to={`/menu/${path}/${drink.id}`}
+            >
+              <div className="drink-card-bg-wrapper">
+                <img src="/Group 176.png" alt="" className="drink-imgs" />
+                <div className="drink-card-bg" />
+                <div className="drink-shadow" />
+              </div>
+              <span className="drink-title">{drink.title}</span>
+            </Link>
+          ))}
+      </div>
     </motion.div>
   )
 }

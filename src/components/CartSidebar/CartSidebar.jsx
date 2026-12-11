@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { menuSidebarSlide, sidebarSlide, slideUpButton } from "../../animations/motionVariants";
+import { menuSidebarSlide, sidebarSlide, slideUpButton, staggerChildren, staggerContainer } from "../../animations/motionVariants";
 import "./CartSidebar.css";
 import CursiveTitles from "../CursiveTitles/CursiveTitles";
 import CartItems from "./components/CartItems";
@@ -48,9 +48,19 @@ const CartSidebar = ({onClose}) => {
           removeFromCart={removeFromCart}
         />
       ) : (
-        <div>
-          
-        </div>
+        <motion.div
+          className="empty-cart-wrapper"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.img variants={staggerChildren} src="/States/Empty-State.png" alt="Empty" className="empty-cart"/>
+
+          <div className="empty-cart-msg">
+            <motion.span variants={staggerChildren} className="msg-title">empty cart</motion.span>
+            <motion.span variants={staggerChildren} className="msg-subtitle">Your drinks will show up here once you add to cart.</motion.span>
+          </div>
+        </motion.div>
       )}
      
 

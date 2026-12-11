@@ -11,7 +11,8 @@ const CartPopup = ({setCartPopupOpen, setCartSidebarOpen}) => {
   const navigate = useNavigate();
   const handleViewCart = () => {
     setCartPopupOpen(false)
-    navigate("/cart")
+    // navigate("/cart")
+    setCartSidebarOpen(true)
   }
 
   const handleAddMore = () => {
@@ -28,20 +29,15 @@ const CartPopup = ({setCartPopupOpen, setCartSidebarOpen}) => {
         initial="hidden"
         animate="visible"
       >
-        {/* <motion.div variants={staggerChildren} className="cart-popup-title">
-          <span>Added</span>
-          <span>To Cart</span>
-        </motion.div>
+        <motion.img variants={staggerChildren} src="/Popup/Cart-Popup-Illustration.png" alt="Cart Popup" className="cart-popup-illustration"/>
 
-        <motion.div variants={staggerChildren} className="popup-icon-wrapper">
-          <img src="/Popup/Popup-Icon.png" alt="Popup Icon" className="popup-icon"/>
-        </motion.div> */}
-        <div className="cart-popup-illustration">
-          <motion.img variants={staggerChildren} src="/Cart/Cart-Illustration.png" alt="Cup" className="cart-cup"/>
-          <div className="cart-title-popup">
-            <motion.img variants={staggerChildren} src="/Cart/Cart-Title.png" alt="Title"/>
-          </div>
-          
+        <div className="cart-popup-info">
+          <motion.div variants={staggerChildren} className="cart-popup-drink">
+            <img src="/Group 176.png" alt="Drink" className="popup-drink"/>
+            <div className="popup-shadow"/>
+          </motion.div>
+
+          <motion.span variants={staggerChildren} className="cart-popup-title">Added to Cart</motion.span>
         </div>
 
 

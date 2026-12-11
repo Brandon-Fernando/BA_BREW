@@ -7,7 +7,7 @@ import MenuList from "./components/MenuList";
 import Specialty from "./components/Specialty";
 import "./Menu.css";
 import { motion } from "motion/react";
-import { SPECIALTY_LATTES } from "../../constants/constants";
+import { CLASSIC_COFFEES, SPECIALTY_LATTES } from "../../constants/constants";
 
 const MENU_CATEGORIES = [
   {
@@ -32,6 +32,7 @@ const MENU_CATEGORIES = [
 
 const MENU_TYPE = {
   "specialty-lattes": SPECIALTY_LATTES,
+  "classic-coffees": CLASSIC_COFFEES
 }
 
 const Menu = () => {
@@ -46,7 +47,11 @@ const Menu = () => {
       {/* MENU CATEGORIES  */}
       <MenuCategories chosenCategory={chosenCategory} setChosenCategory={setChosenCategory} categories={MENU_CATEGORIES}/>
 
-      <Specialty path={chosenCategory} menu={menu}/>
+      {chosenCategory === "specialty-lattes" ? (
+        <Specialty path={chosenCategory} menu={menu}/>
+      ) : (
+        <MenuList menu={menu}/>
+      )}
     </div>
   )
 }

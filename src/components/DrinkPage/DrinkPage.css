@@ -23,8 +23,8 @@
 
 .drink-bg{
   width: 80%;
-  height: 9rem;
-  background-color: #CA5050;
+  height: 12rem;
+  background-color: #E1D3BF;
   margin-left: auto;
   border-top-left-radius: 50px;
   border-bottom-left-radius: 50px;
@@ -38,9 +38,21 @@
 .drink-image {
   position: absolute;
   height: 15rem;
-  left: 57%;
+  left: 50%;
   top: 1.5rem;
   transform: translateX(-50%);
+  z-index: 2;
+}
+
+.main-drink-shadow{
+  width: 100px;
+  height: 50px;
+  border-radius: 50px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  background-color: rgba(0, 0, 0, 0.52);
+  filter: blur(20px);
 }
 
 .drink-title-wrapper{
@@ -50,9 +62,9 @@
 
 .main-drink-title{
   font-family: "Chunk";
-  color: #CA5050;
+  color: #650000;
   text-transform: uppercase;
-  font-size: 2rem;
+  font-size: 20px;
 }
 
 .drink-desc{
@@ -116,9 +128,9 @@
   height: 20px;
   flex-shrink: 0;
   transform-origin: center;
-  background-color: #CA5050;
+  background-color: #D7C6B1;
   border-radius: 50px;
-  color: #E1D3BF;
+  color: #650000;
 }
 
 .cust-button i {
