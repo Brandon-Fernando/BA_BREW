@@ -183,9 +183,11 @@ export const OTHER_DRINKS = [
   {
     id: "hot-chocolate", 
     title: "Hot Chocolate",
+    menu: "other drinks"
   }, 
   {
     id: "thai-iced-tea", 
-    title: "Thai Iced Tea"
+    title: "Thai Iced Tea", 
+    menu: "other drinks"
   }, 
 ]

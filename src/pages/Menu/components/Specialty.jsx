@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { drinkFilter } from "../../../animations/motionVariants";
+import { staggerContainer, staggerChildren } from "../../../animations/motionVariants";
 import { Link } from "react-router-dom";
 
 const SPECIALTY_FILTER = [
@@ -43,8 +44,13 @@ const Specialty = ({path, menu}) => {
   }, []);
 
   return (
-    <div className="specialty-container">
-      <nav ref={filterBarRef} className="specialty-filter" aria-label="Drink sections">
+    <motion.div 
+      className="specialty-container"
+      variants={staggerContainer}
+      initial="hidden"
+      animate="visible"
+    >
+      <motion.nav variants={staggerChildren} ref={filterBarRef} className="specialty-filter" aria-label="Drink sections">
         {SPECIALTY_FILTER.map(({ id, label }) => (
           <motion.button
             key={id}
@@ -61,10 +67,10 @@ const Specialty = ({path, menu}) => {
             {label}
           </motion.button>
         ))}
-      </nav>
+      </motion.nav>
       
       <div className="specialty-scroll">
-        <section id="coffee-espresso" className="specialty-section">
+        <motion.section variants={staggerChildren} id="coffee-espresso" className="specialty-section">
           <span className="specialty-subtitle">Coffee &amp; Espresso</span>
 
           <div className="drink-menu-card-container">
@@ -86,9 +92,9 @@ const Specialty = ({path, menu}) => {
               ))}
           </div>
           
-        </section>
+        </motion.section>
 
-        <section id="matcha" className="specialty-section">
+        <motion.section variants={staggerChildren} id="matcha" className="specialty-section">
           <span className="specialty-subtitle">Matcha</span>
           
           <div className="drink-menu-card-container">
@@ -109,9 +115,9 @@ const Specialty = ({path, menu}) => {
                 </Link>
               ))}
           </div>
-        </section>
+        </motion.section>
 
-        <section id="chai" className="specialty-section">
+        <motion.section variants={staggerChildren} id="chai" className="specialty-section">
           <span className="specialty-subtitle">Chai</span>
           
           <div className="drink-menu-card-container">
@@ -132,10 +138,10 @@ const Specialty = ({path, menu}) => {
                 </Link>
               ))}
           </div>
-        </section>
+        </motion.section>
       </div>
       
-    </div>
+    </motion.div>
   );
 };
 

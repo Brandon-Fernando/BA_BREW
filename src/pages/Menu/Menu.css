@@ -240,9 +240,13 @@
   display: none;
 }
 
+.category-card-wrapper{
+  flex: 0 0 12rem;
+}
+
 .category-card{
   /* width: 30rem; */
-  flex: 0 0 12rem;
+  width: 100%;
   border-radius: 30px;
   position: relative;
   padding: 1rem;
