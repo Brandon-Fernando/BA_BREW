@@ -64,10 +64,6 @@ const handleSearchOrders = (number) => {
 
   return(
     <div className="track-container">
-      {/* TITLE  */}
-      <img src="/Track/Track.png" alt="Track" className="track-title"/>
-
-
       {/* SEARCHBAR  */}
       <div className="search-wrapper">
         <span className="search-title">enter your phone number</span>

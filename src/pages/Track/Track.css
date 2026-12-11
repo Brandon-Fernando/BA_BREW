@@ -12,12 +12,13 @@
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
+  margin-top: 1rem;
 }
 
 .search-title{
   font-family: "Groove";
   text-transform: uppercase;
-  color: #CA5050;
+  color: #650000;
 }
 
 .searchbar-wrapper{

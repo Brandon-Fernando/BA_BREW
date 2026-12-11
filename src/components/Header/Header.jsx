@@ -10,6 +10,7 @@ const titlesByPath = {
   "/menu/specialty-lattes": "Specialty Lattes",
   "/cart": "Your Cart",
   "/checkout": "Checkout",
+  "/track": "Track"
 };
 
 const Header = ({
@@ -30,39 +31,40 @@ const Header = ({
   return(
     <div className="header-container">
       <div className="header-logo-title-wrapper">
-      <AnimatePresence mode="wait">
-        {pathname !== "/" && (
-          <motion.div
-            key={title}
-            variants={enterExitAni}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            className="header-logo-title"
-          >
-            {isSubpage ? (
-              <div onClick={() => navigate(parentPath)} className="header-btns">
-                <i className="fa-solid fa-angle-left"/>
-              </div>
-            ) : (
-              <motion.img
-                src="/Logo/SecondaryLogo.png"
-                alt="Secondary Logo"
-                className="header-logo"
-                onClick={() => navigate("/")}
-              />
-            )}
-           
+        <AnimatePresence mode="wait">
+          {pathname !== "/" && (
+            <motion.div
+              key={title}
+              variants={enterExitAni}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="header-logo-title"
+            >
+              {isSubpage ? (
+                <div onClick={() => navigate(parentPath)} className="header-btns">
+                  <i className="fa-solid fa-angle-left"/>
+                </div>
+              ) : (
+                <motion.img
+                  src="/Logo/SecondaryLogo.png"
+                  alt="Secondary Logo"
+                  className="header-logo"
+                  onClick={() => navigate("/")}
+                />
+              )}
+            
 
 
-            <div className="header-break" />
-            <span className="header-title">{title}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+              <div className="header-break" />
+              <span className="header-title">{title}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       <div className="header-cart-menu">
+        
         <div onClick={() => setCartSidebarOpen(true)} className="header-btns cart-icon-wrapper">
           <i className="fa-solid fa-shopping-cart cart-icon"/>
           <AnimatePresence initial={false}>
