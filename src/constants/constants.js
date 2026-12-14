@@ -56,7 +56,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Coconut",
     type: "espresso",
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/coconut.svg",
     menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
   }, 
   {
@@ -74,7 +74,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Cookie Butter",
     type: "espresso",
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/cookie-butter.svg",
     menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
   {
@@ -119,7 +119,8 @@ export const SPECIALTY_LATTES = [
     defaultColdFoam: "Teddy Graham",
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/teddy-graham.svg",
+    shadowSrc: "/Drinks/teddy-graham-shadow.png",
     menu: "specialty coffees" //regular picture
   }, 
   {
@@ -134,21 +135,21 @@ export const SPECIALTY_LATTES = [
     id: "strawberry-matcha-latte", 
     title: "Strawberry Matcha Latte", 
     type: "matcha", 
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/vanilla-matcha.svg",
     menu: "specialty coffees", 
   },
   {
     id: "coconut-matcha-latte", 
     title: "Coconut Matcha Latte", 
     type: "matcha", 
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/coconut-matcha.svg",
     menu: "specialty coffees", 
   },
   {
     id: "vanilla-matcha-latte", 
     title: "Vanilla Matcha Latte", 
     type: "matcha", 
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/vanilla-matcha.svg",
     menu: "specialty coffees", 
   },
   { 

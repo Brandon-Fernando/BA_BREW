@@ -2,7 +2,7 @@ import "./DrinkPage.css";
 import BackButton from "../Button/BackButton";
 import { useOutletContext, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { drinkBgSlide, drinkSlide, slideUpButton } from "../../animations/motionVariants";
+import { drinkBgSlide, drinkSlide, slideUpButton, staggerChildren, staggerContainer } from "../../animations/motionVariants";
 import Customize from "./components/Customize";
 import { SPECIALTY_LATTES } from "../../constants/constants";
 import { useState } from "react";
@@ -48,7 +48,12 @@ const DrinkPage = () => {
 
 
   return(
-    <div className="drink-container">
+    <motion.div
+      className="drink-container"
+      variants={staggerContainer}
+      initial="hidden"
+      animate="visible"  
+    >
       {/* DRINK IMAGE  */}
       <div className="drink-image-wrapper">
         <motion.div 
@@ -64,25 +69,28 @@ const DrinkPage = () => {
           initial="hidden"
           animate="visible"
         >
-          <img src="/Group 178.png" alt="" className="drink-image"/>
+          <img src={drink.shadowSrc} alt="" className="drink-image"/>
 
-          <div className="main-drink-shadow"/>
+          {/* <div className="main-drink-shadow"/> */}
         </motion.div>
       </div>
 
       {/* DRINK TITLE / DESCRIPTION */}
-      <div className="drink-title-wrapper">
+      <motion.div variants={staggerChildren} className="drink-title-wrapper">
         <span className="main-drink-title">{drink.title}</span>
 
         <span className="drink-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </span>
-      </div>
+      </motion.div>
 
       {/* CUSTOMIZE DRINK  */}
-      <Customize 
-        options={drink.options}
-        selections={customizations}
-        onChange={updateCustomization}
-      />
+      <motion.div variants={staggerChildren}>
+        <Customize 
+          options={drink.options}
+          selections={customizations}
+          onChange={updateCustomization}
+        />
+      </motion.div>
+     
 
       {/* FOOTER  */}
       <div
@@ -101,7 +109,7 @@ const DrinkPage = () => {
           add to cart
         </motion.button>
       </div>
-    </div>
+    </motion.div>
   )
 }
 
