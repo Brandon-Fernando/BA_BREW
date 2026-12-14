@@ -51,7 +51,7 @@ const Menu = () => {
       {chosenCategory === "specialty-lattes" ? (
         <Specialty path={chosenCategory} menu={menu}/>
       ) : (
-        <MenuList menu={menu}/>
+        <MenuList path={chosenCategory} menu={menu}/>
       )}
     </div>
   )

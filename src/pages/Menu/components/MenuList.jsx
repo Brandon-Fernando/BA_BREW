@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Button from "../../../components/Button/Button";
-import { motion } from "framer-motion";
-import { staggerContainer, wrapperSlide, slideInFromRight, slideInFromLeft } from "../../../animations/motionVariants";
+import { AnimatePresence, motion } from "framer-motion";
+import { staggerContainer, wrapperSlide, slideInFromRight, slideInFromLeft, staggerChildren } from "../../../animations/motionVariants";
 import Specialty from "./Specialty";
 
 
@@ -47,25 +47,26 @@ const MenuList = ({path, menu}) => {
     //     </Link>
     //   ))}
     // </motion.div>
-
-    <motion.div className="menu-list-container">
-      <div className="drink-menu-card-container">
-        {menu.map((drink) => (
-            <Link
-              key={drink.id}
-              className="drink-link"
-              to={`/menu/${path}/${drink.id}`}
-            >
-              <div className="drink-card-bg-wrapper">
-                <img src="/Group 176.png" alt="" className="drink-imgs" />
-                <div className="drink-card-bg" />
-                <div className="drink-shadow" />
-              </div>
-              <span className="drink-title">{drink.title}</span>
-            </Link>
-          ))}
-      </div>
-    </motion.div>
+    <AnimatePresence mode="wait">
+      <motion.div variants={staggerChildren} initial="hidden" animate="visible" className="menu-list-container" key={path}>
+        <div className="drink-menu-card-container">
+          {menu.map((drink) => (
+              <Link
+                key={drink.id}
+                className="drink-link"
+                to={`/menu/${path}/${drink.id}`}
+              >
+                <div className="drink-card-bg-wrapper">
+                  <img src="/Group 176.png" alt="" className="drink-imgs" />
+                  <div className="drink-card-bg" />
+                  <div className="drink-shadow" />
+                </div>
+                <span className="drink-title">{drink.title}</span>
+              </Link>
+            ))}
+        </div>
+      </motion.div>
+    </AnimatePresence>
   )
 }
 

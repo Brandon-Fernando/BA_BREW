@@ -47,6 +47,7 @@ export const SPECIALTY_LATTES = [
     title: "Vanilla Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees", //regular picture
   },
   {
@@ -55,6 +56,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Coconut",
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
   }, 
   {
@@ -63,6 +65,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Maple Cinnamon",
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees" //picture w/ maple cinnamon cold foam(cinnamon)
   }, 
   {
@@ -71,6 +74,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Cookie Butter",
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
   {
@@ -79,6 +83,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Gingerbread",
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees" //cold foam with gingerbread crumbs?
   },
   {
@@ -87,6 +92,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Tiramisu", 
     type: "espresso", 
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees"
   },
   {
@@ -94,6 +100,7 @@ export const SPECIALTY_LATTES = [
     title: "Salted Caramel Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees" // regular picture but smear caramel 
 
   }, 
@@ -103,6 +110,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Blueberry",
     type: "espresso",
+    imgSrc: "/Blueberry.png",
     menu: "specialty coffees" //smear blueberry syrup with cold foam 
   },
   { 
@@ -111,6 +119,7 @@ export const SPECIALTY_LATTES = [
     defaultColdFoam: "Teddy Graham",
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees" //regular picture
   }, 
   {
@@ -118,30 +127,35 @@ export const SPECIALTY_LATTES = [
     title: "Spanish Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
+    imgSrc: "/Group 178.png",
     menu: "spcialty coffees"
   }, 
   {
     id: "strawberry-matcha-latte", 
     title: "Strawberry Matcha Latte", 
     type: "matcha", 
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees", 
   },
   {
     id: "coconut-matcha-latte", 
     title: "Coconut Matcha Latte", 
     type: "matcha", 
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees", 
   },
   {
     id: "vanilla-matcha-latte", 
     title: "Vanilla Matcha Latte", 
     type: "matcha", 
+    imgSrc: "/Group 178.png",
     menu: "specialty coffees", 
   },
   { 
     id: "chai-latte", 
     title: "Chai Latte", 
     type: "chai", 
+    imgSrc: "/Group 178.png",
     menu: "speicalty coffees"
   }
 ]
