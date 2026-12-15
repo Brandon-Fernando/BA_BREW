@@ -57,7 +57,7 @@ const MenuList = ({path, menu}) => {
                 to={`/menu/${path}/${drink.id}`}
               >
                 <div className="drink-card-bg-wrapper">
-                  <img src="/Group 176.png" alt="" className="drink-imgs" />
+                  <img src={drink.imgSrc} alt="" className={`drink-imgs ${drink.id}`} />
                   <div className="drink-card-bg" />
                   <div className="drink-shadow" />
                 </div>

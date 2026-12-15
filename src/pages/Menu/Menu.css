@@ -386,6 +386,11 @@
   z-index: 3;
 }
 
+.drink-imgs.hot-chocolate{
+  height: 7rem;
+  border: 1px solid red;
+}
+
 .drink-card-bg{
   background-color: #E1D3BF;
   height: 8rem;
