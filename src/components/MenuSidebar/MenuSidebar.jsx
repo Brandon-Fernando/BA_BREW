@@ -12,7 +12,7 @@ const NAV_OPTIONS = [
 ]
 
 
-const MenuSidebar = ({onClose}) => {
+const MenuSidebar = ({onClose, onOpenCart}) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [currentLocation, setCurrentLocation] = useState(location.pathname);
@@ -30,6 +30,7 @@ const MenuSidebar = ({onClose}) => {
   };
 
   const handleNav = (path) => {
+
     setCurrentLocation(path);
 
     setTimeout(() => {
@@ -37,6 +38,11 @@ const MenuSidebar = ({onClose}) => {
     }, 150);
 
     setTimeout(() => {
+      if (path === "/cart") {
+        onOpenCart();
+        return;
+      }
+      
       navigate(path)
     }, 350)
 

@@ -1,5 +1,5 @@
 import { db } from "../../../../utils/firebase";
-import { collection, addDoc, serverTimestamp, getDocs, updateDoc, doc, onSnapshot, where } from "firebase/firestore";
+import { collection, addDoc, serverTimestamp, getDocs, updateDoc, doc, onSnapshot, where, query } from "firebase/firestore";
 
 const generateOrderNumber = () => {
   return Math.floor(100000 + Math.random() * 900000);
@@ -77,4 +77,20 @@ export const subscribeToMyOrders = (onOrders, onError) => {
     },
     onError
   );
+};
+
+export const searchOrdersByPhone = async (phoneNumber) => {
+  const ordersRef = collection(db, "orders");
+
+  const q = query(
+    ordersRef,
+    where("customerInfo.phoneNumber", "==", phoneNumber)
+  );
+
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((doc) => ({
+    ...doc.data(),
+    id: doc.id,
+  }));
 };

@@ -52,14 +52,24 @@ export const SPECIALTY_LATTES = [
     menu: "specialty coffees", //regular picture
   },
   {
-    id: "coconut-latte", 
-    title: "Coconut Latte", 
+    id: "tiramisu-latte", 
+    title: "Tiramisu Latte", 
     options: CUSTOMIZE_OPTIONS, 
-    defaultColdFoam: "Coconut",
+    defaultColdFoam: "Tiramisu", 
+    type: "espresso", 
+    imgSrc: "/Drinks/tiramisu.svg",
+    shadowSrc: "/Drinks/tiramisu-shadow.png",
+    menu: "specialty coffees"
+  },
+  {
+    id: "cookie-butter",
+    title: "Cookie Butter", 
+    options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Cookie Butter",
     type: "espresso",
-    imgSrc: "/Drinks/coconut.svg",
-    shadowSrc: "/Drinks/coconut-shadow.png",
-    menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
+    imgSrc: "/Drinks/cookie-butter.svg",
+    shadowSrc: "/Drinks/cookie-butter-shadow.png",
+    menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
   {
     id: "maple-cinnamon-latte",
@@ -72,14 +82,13 @@ export const SPECIALTY_LATTES = [
     menu: "specialty coffees" //picture w/ maple cinnamon cold foam(cinnamon)
   }, 
   {
-    id: "cookie-butter",
-    title: "Cookie Butter", 
+    id: "salted-caramel-latte", 
+    title: "Salted Caramel Latte", 
     options: CUSTOMIZE_OPTIONS, 
-    defaultColdFoam: "Cookie Butter",
     type: "espresso",
-    imgSrc: "/Drinks/cookie-butter.svg",
-    shadowSrc: "/Drinks/cookie-butter-shadow.png",
-    menu: "specialty coffees" //regular picture but smear cookie butter around cup
+    imgSrc: "/Drinks/salted-caramel.svg",
+    shadowSrc: "/Drinks/salted-caramel-shadow.png",
+    menu: "specialty coffees" 
   }, 
   {
     id:"gingerbread-latte", 
@@ -90,25 +99,6 @@ export const SPECIALTY_LATTES = [
     imgSrc: "/Group 178.png",
     menu: "specialty coffees"
   },
-  {
-    id: "tiramisu-latte", 
-    title: "Tiramisu Latte", 
-    options: CUSTOMIZE_OPTIONS, 
-    defaultColdFoam: "Tiramisu", 
-    type: "espresso", 
-    imgSrc: "/Drinks/tiramisu.svg",
-    shadowSrc: "/Drinks/tiramisu-shadow.png",
-    menu: "specialty coffees"
-  },
-  {
-    id: "salted-caramel-latte", 
-    title: "Salted Caramel Latte", 
-    options: CUSTOMIZE_OPTIONS, 
-    type: "espresso",
-    imgSrc: "/Group 178.png",
-    menu: "specialty coffees" 
-
-  }, 
   {
     id: "blueberry latte", 
     title: "Blueberry Latte", 
@@ -130,6 +120,16 @@ export const SPECIALTY_LATTES = [
     menu: "specialty coffees" //regular picture
   }, 
   {
+    id: "coconut-latte", 
+    title: "Coconut Latte", 
+    options: CUSTOMIZE_OPTIONS, 
+    defaultColdFoam: "Coconut",
+    type: "espresso",
+    imgSrc: "/Drinks/coconut.svg",
+    shadowSrc: "/Drinks/coconut-shadow.png",
+    menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
+  }, 
+  {
     id: "spanish-latte", 
     title: "Spanish Latte", 
     options: CUSTOMIZE_OPTIONS, 
@@ -143,7 +143,7 @@ export const SPECIALTY_LATTES = [
     title: "Strawberry Matcha Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "matcha", 
-    imgSrc: "/Drinks/vanilla-matcha.svg",
+    imgSrc: "/Drinks/strawberry-matcha.svg",
     shadowSrc: "/Drinks/vanilla-matcha.png",
     menu: "specialty coffees", 
   },

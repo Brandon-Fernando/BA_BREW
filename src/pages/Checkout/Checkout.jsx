@@ -137,23 +137,6 @@ const Checkout = () => {
     console.error(error);
   }
 };
-//   if (textOpt === true) {
-//   const digits = checkoutData.phoneNumber.replace(/\D/g, "");
-//   const to = digits.length === 10 ? `+1${digits}` : `+${digits}`;
-
-//   try {
-//     await sms.messages.create({
-//       from: process.env.TWILIO_FROM_NUMBER,
-//       to,
-//       body: `Hi ${checkoutData.firstName}, it's ${process.env.BUSINESS_NAME}. We received your order #${order.id}. Thanks for ordering! Reply STOP to opt out.`,
-//     });
-//   } catch (error) {
-//     console.error("Order confirmation text failed", {
-//       orderId: order.id,
-//       code: error.code,
-//     });
-//   }
-// }
 
 
 
@@ -178,19 +161,6 @@ const Checkout = () => {
         initial="hidden"
         animate="visible"
       >
-
-        {/* HEADER  */}
-        {/* <div className="checkout-header">
-          <div className="back-btn" onClick={() => navigate(-1)}>
-            <i className="fa-solid fa-x"/>
-          </div>
-
-          <div className="checkout-title">
-            <motion.img variants={staggerChildren} src="/Checkout/Checkout.png" alt="Logo" />
-          </div>
-          
-        </div> */}
-      
        <motion.img variants={staggerChildren} src="/Checkout/Checkout-Illustration.png" alt="Checkout" className="checkout-illustration"/>
 
         {/* ORDER SUMMARY  */}

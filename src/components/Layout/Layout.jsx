@@ -87,6 +87,7 @@ const Layout = () => {
 
             <MenuSidebar 
               onClose={() => setMenuSidebarOpen(false)}
+              onOpenCart={() => setCartSidebarOpen(true)}
             />
           </>
         )}

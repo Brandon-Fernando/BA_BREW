@@ -13,9 +13,9 @@ const CartSidebar = ({onClose}) => {
 
   const cartLength = cart.length;
 
-  const handleCheckoutClick = () => {
+  const handleCheckoutClick = (path) => {
     onClose();
-    navigate("/checkout")
+    navigate(path)
   }
 
 	return(
@@ -66,14 +66,18 @@ const CartSidebar = ({onClose}) => {
 
       <div className="cart-button-wrapper">
         <motion.button 
-          onClick={() => handleCheckoutClick()} 
+          onClick={() => handleCheckoutClick(cart.length > 0 ? "/checkout" : "/menu")} 
           className="cart-btn button red"
           variants={slideUpButton}
           initial="hidden"
           animate="visible"
           exit="exit"
         >
-          checkout
+          {cart.length > 0 ? (
+            <span>checkout</span>
+          ) : (
+            <span>go to menu</span>
+          )}
         </motion.button>
         {/* <Button onClick={() => handleCheckoutClick()} size="regular" text="checkout"/> */}
       </div>
