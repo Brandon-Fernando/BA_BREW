@@ -59,7 +59,7 @@ const MenuList = ({path, menu}) => {
                 <div className="drink-card-bg-wrapper">
                   <img src={drink.imgSrc} alt="" className={`drink-imgs ${drink.id}`} />
                   <div className="drink-card-bg" />
-                  <div className="drink-shadow" />
+                  <div className={`drink-shadow ${drink.id}`} />
                 </div>
                 <span className="drink-title">{drink.title}</span>
               </Link>

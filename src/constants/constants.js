@@ -47,7 +47,8 @@ export const SPECIALTY_LATTES = [
     title: "Vanilla Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/vanilla.svg",
+    shadowSrc: "/Drinks/vanilla-shadow.png",
     menu: "specialty coffees", //regular picture
   },
   {
@@ -57,6 +58,7 @@ export const SPECIALTY_LATTES = [
     defaultColdFoam: "Coconut",
     type: "espresso",
     imgSrc: "/Drinks/coconut.svg",
+    shadowSrc: "/Drinks/coconut-shadow.png",
     menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
   }, 
   {
@@ -65,7 +67,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Maple Cinnamon",
     type: "espresso",
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/maple-cinnamon.svg",
+    shadowSrc: "/Drinks/maple-cinnamon-shadow.png",
     menu: "specialty coffees" //picture w/ maple cinnamon cold foam(cinnamon)
   }, 
   {
@@ -75,6 +78,7 @@ export const SPECIALTY_LATTES = [
     defaultColdFoam: "Cookie Butter",
     type: "espresso",
     imgSrc: "/Drinks/cookie-butter.svg",
+    shadowSrc: "/Drinks/cookie-butter-shadow.png",
     menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
   {
@@ -84,7 +88,7 @@ export const SPECIALTY_LATTES = [
     defaultColdFoam: "Gingerbread",
     type: "espresso",
     imgSrc: "/Group 178.png",
-    menu: "specialty coffees" //cold foam with gingerbread crumbs?
+    menu: "specialty coffees"
   },
   {
     id: "tiramisu-latte", 
@@ -92,7 +96,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Tiramisu", 
     type: "espresso", 
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/tiramisu.svg",
+    shadowSrc: "/Drinks/tiramisu-shadow.png",
     menu: "specialty coffees"
   },
   {
@@ -101,7 +106,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
     imgSrc: "/Group 178.png",
-    menu: "specialty coffees" // regular picture but smear caramel 
+    menu: "specialty coffees" 
 
   }, 
   {
@@ -110,7 +115,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Blueberry",
     type: "espresso",
-    imgSrc: "/Blueberry.png",
+    imgSrc: "/Drinks/blueberry.svg",
+    shadowSrc: "/Drinks/blueberry-shadow.png",
     menu: "specialty coffees" //smear blueberry syrup with cold foam 
   },
   { 
@@ -128,28 +134,35 @@ export const SPECIALTY_LATTES = [
     title: "Spanish Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/spanish.svg",
+    shadowSrc: "/Drinks/spanish-shadow.png",
     menu: "spcialty coffees"
   }, 
   {
     id: "strawberry-matcha-latte", 
     title: "Strawberry Matcha Latte", 
+    options: CUSTOMIZE_OPTIONS, 
     type: "matcha", 
     imgSrc: "/Drinks/vanilla-matcha.svg",
+    shadowSrc: "/Drinks/vanilla-matcha.png",
     menu: "specialty coffees", 
   },
   {
     id: "coconut-matcha-latte", 
     title: "Coconut Matcha Latte", 
+    options: CUSTOMIZE_OPTIONS,
     type: "matcha", 
     imgSrc: "/Drinks/coconut-matcha.svg",
+    shadowSrc: "/Drinks/coconut-matcha-shadow.png",
     menu: "specialty coffees", 
   },
   {
     id: "vanilla-matcha-latte", 
     title: "Vanilla Matcha Latte", 
+    options: CUSTOMIZE_OPTIONS, 
     type: "matcha", 
     imgSrc: "/Drinks/vanilla-matcha.svg",
+    shadowSrc: "/Drinks/vanilla-matcha-shadow.png",
     menu: "specialty coffees", 
   },
   { 
@@ -184,13 +197,15 @@ export const CLASSIC_COFFEES = [
     id: "cappuccino", 
     title: "Cappuccino", 
     options: CUSTOMIZE_OPTIONS,
-    menu: "classic coffees"
+    menu: "classic coffees", 
+    imgSrc: "/Drinks/cappuccino.svg"
   }, 
   {
     id: "mocha", 
     title: "Mocha", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "classic coffees"
+    menu: "classic coffees",
+    imgSrc: "/Drinks/hot-chocolate.svg"
   }
 ]
 
@@ -205,6 +220,6 @@ export const OTHER_DRINKS = [
     id: "thai-iced-tea", 
     title: "Thai Iced Tea", 
     menu: "other drinks",
-    imgSrc: "/Drinks/hot-chocolate.svg"
+    imgSrc: "/Drinks/teddy-graham.svg"
   }, 
 ]

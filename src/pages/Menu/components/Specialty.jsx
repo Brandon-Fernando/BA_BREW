@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 const SPECIALTY_FILTER = [
   { id: "coffee-espresso", label: "Coffee & Espresso" },
   { id: "matcha", label: "Matcha" },
-  { id: "chai", label: "Chai" }
+  // { id: "chai", label: "Chai" }
 ];
 
 const Specialty = ({path, menu}) => {
@@ -117,7 +117,7 @@ const Specialty = ({path, menu}) => {
           </div>
         </motion.section>
 
-        <motion.section variants={staggerChildren} id="chai" className="specialty-section">
+        {/* <motion.section variants={staggerChildren} id="chai" className="specialty-section">
           <span className="specialty-subtitle">Chai</span>
           
           <div className="drink-menu-card-container">
@@ -138,7 +138,7 @@ const Specialty = ({path, menu}) => {
                 </Link>
               ))}
           </div>
-        </motion.section>
+        </motion.section> */}
       </div>
       
     </motion.div>

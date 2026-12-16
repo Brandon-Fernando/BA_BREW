@@ -379,6 +379,7 @@
   align-items: center;
   position: relative;
   height: 10rem;
+  justify-content: end;
 }
 
 .drink-imgs{
@@ -386,9 +387,9 @@
   z-index: 3;
 }
 
-.drink-imgs.hot-chocolate{
-  height: 7rem;
-  border: 1px solid red;
+.drink-imgs.hot-chocolate, .drink-imgs.mocha, .drink-imgs.cappuccino{
+  height: 8rem;
+  margin-bottom: 1rem;
 }
 
 .drink-card-bg{
@@ -410,6 +411,12 @@
   left: 40%;
   border-radius: 100px;
   filter: blur(10px);
+}
+
+.drink-shadow.hot-chocolate, .drink-shadow.mocha, .drink-shadow.cappuccino{
+  width: 100px;
+  left: 30%;
+  bottom: 1rem;
 }
 
 .drink-title{
