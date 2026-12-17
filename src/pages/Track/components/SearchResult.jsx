@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import { statusChange, statusChangeDot } from "../../../animations/motionVariants";
+
 
 
 const SearchResult = ({order}) => {
@@ -8,32 +11,10 @@ const SearchResult = ({order}) => {
   return (
     <Link className="search-result-card" to={`/track/${order.orderNumber}`}>
       {/* HEADER  */}
-      <div className="search-result-header">
-        <div className="result-name-wrapper">
-          <div className="result-initials">
-            <span>{order.customerInfo.firstName[0]}{order.customerInfo.lastName[0]}</span>
-          </div>
-
-          <div className="result-name-info">
-            <span className="result-name-title">{order.customerInfo.firstName} {order.customerInfo.lastName}</span>
-
-             <span>Order #{order.orderNumber} • {order.cart.length} Drink(s)</span>
-          </div>
-        </div>
-
-        <div className="result-status">
-          <div className="result-status-color"/>
-
-          <span>{order.status}</span>
-        </div>
-      </div>
-
-      {/* TIME / BUTTON  */}
-      <div className="result-time-button">
-        <div className="result-time">
-          <i className="fa-solid fa-clock"/>
-
-          <span>
+      <div className="result-header-wrapper">
+        <div className="result-header-number">
+          <span className="result-header-title">Order #{order.orderNumber}</span>
+           <span>
             {orderedAt?.toLocaleString("en-US", {
               month: "short",
               day: "numeric",
@@ -41,13 +22,32 @@ const SearchResult = ({order}) => {
               minute: "2-digit",
             })}
           </span>
+          <span>{order.cart.length} Drink(s)</span>
         </div>
 
-        <div className="result-button">
+        <motion.div   
+          className="result-status"
+          variants={statusChange}
+          animate={order.status === "preparing" ? "preparing" : "completed"}
+        >
+          <motion.div 
+            className="result-status-color"
+            variants={statusChangeDot}
+            animate={order.status === "preparing" ? "preparing" : "completed"}
+          />
+
+          <span>{order.status}</span>
+        </motion.div>
+      </div>
+
+      {/* FOOTER  */}
+      <div className="result-footer-wrapper">
+        <span className="result-footer-title">{order.customerInfo.firstName} {order.customerInfo.lastName}</span>
+
+        <div className="header-result-btns">
           <i className="fa-solid fa-angle-right"/>
         </div>
       </div>
-      
     </Link>
   )
 }

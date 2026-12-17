@@ -52,19 +52,10 @@ const TrackOrder = () => {
       initial="hidden"
       animate="visible"
     >
-
-      {/* HEADER  */}
-      {/* <div className="track-order-header">
-                  <BackButton />
-          
-                  <div className="track-header-title">
-                    <span className="track-header-main">Brandon Fernando</span>
-          
-                    <span className="track-header-sub">Order #671738 • 2 Drinks</span>
-                  </div>
-                </div> */}
-      <BackButton path={-1} text={"back"}/>
-
+       {/* <ProgressBar /> */}
+      <motion.div variants={staggerChildren} className="progress-bar-card">
+        <ProgressBar order={order}/>
+      </motion.div>
 
       {/* ILLUSTRATION  */}
       <motion.div
@@ -91,11 +82,6 @@ const TrackOrder = () => {
           alt={order.status === "preparing" ? "Preparing your order" : "Order completed"}
           className={`track-img ${order.status}`}
         />
-      </motion.div>
-
-      {/* <ProgressBar /> */}
-      <motion.div variants={staggerChildren} className="progress-bar-card">
-        <ProgressBar order={order}/>
       </motion.div>
 
       {/* ORDER INFO CARD */}

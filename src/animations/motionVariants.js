@@ -554,3 +554,23 @@ export const imgChange = {
     opacity: 0
   }
 }
+
+export const statusChange = {
+  preparing: {
+    backgroundColor: "#E4CCAA", 
+    color: "#CEA161"
+  }, 
+  completed: {
+    backgroundColor: "#C1CDA6", 
+    color: "#799D6A"
+  }
+}
+
+export const statusChangeDot = {
+  preparing: {
+    backgroundColor: "#CEA161"
+  }, 
+  completed: {
+    backgroundColor: "#799D6A"
+  }
+}

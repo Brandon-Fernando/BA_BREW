@@ -55,14 +55,14 @@ const ProgressBar = ({order}) => {
               <motion.div
                 className="progress-circle"
                 initial={{
-                  backgroundColor: "#D6968B",
-                  borderColor: "#D6968B",
+                  backgroundColor: "#B0887C",
+                  borderColor: "#B0887C",
                   color: "#EADDCA",
                 }}
                 animate={{
-                  backgroundColor: isReached ? "#CA5050" : "#D6968B",
-                  borderColor: isReached ? "#CA5050" : "#D6968B",
-                  color: isReached ? "#ffffff" : "#EADDCA",
+                  backgroundColor: isReached ? "#650000" : "#B0887C",
+                  borderColor: isReached ? "#650000" : "#B0887C",
+                  color: isReached ? "#EADDCA" : "#EADDCA",
                   scale: isReached ? [1, 1.12, 1] : 1,
                 }}
                 transition={{
