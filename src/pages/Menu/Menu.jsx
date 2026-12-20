@@ -8,6 +8,7 @@ import Specialty from "./components/Specialty";
 import "./Menu.css";
 import { motion } from "motion/react";
 import { CLASSIC_COFFEES, OTHER_DRINKS, SPECIALTY_LATTES } from "../../constants/constants";
+import usePreloadImages from "../../hooks/usePreloadImages";
 
 const MENU_CATEGORIES = [
   {
@@ -36,25 +37,52 @@ const MENU_TYPE = {
   "other-drinks": OTHER_DRINKS
 }
 
+const MENU_IMAGES = [
+  ...MENU_CATEGORIES.flatMap((category) => [
+    category.lightImg,
+    category.darkImg,
+  ]),
+
+  ...SPECIALTY_LATTES.map((drink) => drink.imgSrc),
+  ...CLASSIC_COFFEES.map((drink) => drink.imgSrc),
+  ...OTHER_DRINKS.map((drink) => drink.imgSrc),
+
+  // Add any additional SVGs or background images here
+  // "/Menu/background.svg",
+  // "/Menu/decoration.svg",
+].filter(Boolean);
+
 const Menu = () => {
-  const [chosenCategory, setChosenCategory] = useState("specialty-lattes");
-  const menu = MENU_TYPE[chosenCategory]
+  const [chosenCategory, setChosenCategory] =
+    useState("specialty-lattes");
 
-  return(
+  const isLoaded = usePreloadImages(MENU_IMAGES);
+  const menu = MENU_TYPE[chosenCategory];
+
+  if (!isLoaded) {
+    return (
+      <div className="menu-loading" role="status">
+        <div className="menu-loader" />
+        <span>Loading menu...</span>
+      </div>
+    );
+  }
+
+  return (
     <div className="menu-container">
-      {/* <CoffeeCards /> */}
-      
-
-      {/* MENU CATEGORIES  */}
-      <MenuCategories chosenCategory={chosenCategory} setChosenCategory={setChosenCategory} categories={MENU_CATEGORIES}/>
+      <MenuCategories
+        chosenCategory={chosenCategory}
+        setChosenCategory={setChosenCategory}
+        categories={MENU_CATEGORIES}
+      />
 
       {chosenCategory === "specialty-lattes" ? (
-        <Specialty path={chosenCategory} menu={menu}/>
+        <Specialty path={chosenCategory} menu={menu} />
       ) : (
-        <MenuList path={chosenCategory} menu={menu}/>
+        <MenuList path={chosenCategory} menu={menu} />
       )}
     </div>
-  )
-}
+  );
+};
 
 export default Menu;

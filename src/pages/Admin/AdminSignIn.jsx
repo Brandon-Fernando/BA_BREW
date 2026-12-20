@@ -124,7 +124,7 @@ const AdminSignIn = () => {
   return(
     <div className="admin-container">
       {/* TITLE  */}
-      <img src="/Admin/Admin.png" alt="Admin" className="admin-title"/>
+      {/* <img src="/Admin/Admin.png" alt="Admin" className="admin-title"/> */}
 
       <div className="admin-signin">
         <div className="admin-form">

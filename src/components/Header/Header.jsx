@@ -138,6 +138,8 @@ const titlesByPath = {
   "/checkout": "Checkout",
   "/track": "Track",
   "/track/:orderId": "Order Details",
+  "/admin/signin": "Admin", 
+  "/admin/orders": "Admin Orders",
 };
 
 const Header = ({

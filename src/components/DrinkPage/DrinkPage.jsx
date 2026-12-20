@@ -14,7 +14,7 @@ const MENU_TYPE = {
 
 const DrinkPage = () => {
   const { menuOption, selectedDrink } = useParams();
-  const { addToCart } = useCart();
+  const { addToCart, cart } = useCart();
 
   const { setCartPopupOpen, overlayOpen } = useOutletContext(); 
 

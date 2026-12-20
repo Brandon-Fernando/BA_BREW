@@ -144,7 +144,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     type: "matcha", 
     imgSrc: "/Drinks/strawberry-matcha.svg",
-    shadowSrc: "/Drinks/vanilla-matcha.png",
+    shadowSrc: "/Drinks/strawberry-matcha-shadow.png",
     menu: "specialty coffees", 
   },
   {
@@ -174,24 +174,14 @@ export const SPECIALTY_LATTES = [
   }
 ]
 
-// MATCHAS 
-// matcha
-// coconut 
-// strawbery
-// vanilla
 
 export const CLASSIC_COFFEES = [
   {
     id: "latte", 
     title: "Latte", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "classic coffees"
-  }, 
-  {
-    id: "americano", 
-    title: "Americano", 
-    options: CUSTOMIZE_OPTIONS, 
-    menu: "classic coffees"
+    menu: "classic coffees", 
+    imgSrc: "/Drinks/latte.svg"
   }, 
   {
     id: "cappuccino", 
@@ -206,6 +196,12 @@ export const CLASSIC_COFFEES = [
     options: CUSTOMIZE_OPTIONS, 
     menu: "classic coffees",
     imgSrc: "/Drinks/hot-chocolate.svg"
+  },
+  {
+    id: "americano", 
+    title: "Americano", 
+    options: CUSTOMIZE_OPTIONS, 
+    menu: "classic coffees"
   }
 ]
 
@@ -216,10 +212,10 @@ export const OTHER_DRINKS = [
     menu: "other drinks", 
     imgSrc: "/Drinks/hot-chocolate.svg"
   }, 
-  {
-    id: "thai-iced-tea", 
-    title: "Thai Iced Tea", 
-    menu: "other drinks",
-    imgSrc: "/Drinks/teddy-graham.svg"
-  }, 
+  // {
+  //   id: "thai-iced-tea", 
+  //   title: "Thai Iced Tea", 
+  //   menu: "other drinks",
+  //   imgSrc: "/Drinks/teddy-graham.svg"
+  // }, 
 ]

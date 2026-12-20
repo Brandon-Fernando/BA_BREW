@@ -387,7 +387,7 @@
   z-index: 3;
 }
 
-.drink-imgs.hot-chocolate, .drink-imgs.mocha, .drink-imgs.cappuccino{
+.drink-imgs.hot-chocolate, .drink-imgs.mocha, .drink-imgs.cappuccino, .drink-imgs.latte{
   height: 8rem;
   margin-bottom: 1rem;
 }
@@ -413,7 +413,7 @@
   filter: blur(10px);
 }
 
-.drink-shadow.hot-chocolate, .drink-shadow.mocha, .drink-shadow.cappuccino{
+.drink-shadow.hot-chocolate, .drink-shadow.mocha, .drink-shadow.cappuccino, .drink-shadow.latte{
   width: 100px;
   left: 30%;
   bottom: 1rem;

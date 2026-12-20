@@ -2,6 +2,7 @@
 
 const OrderInfoCard = ({order}) => {
   const orderedAt = order.orderedAt?.toDate();
+  console.log(order)
 
   return(
     // <div className="order-info-card">
@@ -54,8 +55,42 @@ const OrderInfoCard = ({order}) => {
     //   </div>
 
     // </div>
-    <div>
-      
+    <div className="order-info-card">
+      <span className="order-info-number">Order #{order.orderNumber}</span>
+
+      <div className="track-order-cart">
+        {order.cart.map((drink) => (
+          <div className="track-order-cart-item">
+            <div className="track-order-img">
+              <img src={drink.img} alt="Drink"/>
+            </div>
+
+            <div className="track-order-drink">
+              <span className="drink-main-info">{drink.title}</span>
+                
+              <p>
+                {Object.values(drink.customizations ?? {})
+                  .filter((value) => value !== "None")
+                  .join(" • ")}
+              </p>
+            </div>
+            
+          </div>
+        ))}
+      </div>
+
+      <div className="track-customer">
+        <span className="track-customer-name">Brandon Fernando</span>
+
+        <span>
+          {orderedAt?.toLocaleString("en-US", {
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+          })}
+        </span>
+      </div>
     </div>
   )
 }

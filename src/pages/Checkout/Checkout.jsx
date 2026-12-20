@@ -98,7 +98,8 @@ const Checkout = () => {
           cartItemId: item.cartItemId,
           title: item.title,
           quantity: item.quantity,
-          customizations: item.customizations
+          customizations: item.customizations, 
+          img: item.imgSrc
         })),
         textOpt: optIn
       })

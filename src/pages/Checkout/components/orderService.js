@@ -1,5 +1,16 @@
 import { db } from "../../../../utils/firebase";
-import { collection, addDoc, serverTimestamp, getDocs, updateDoc, doc, onSnapshot, where, query } from "firebase/firestore";
+import {
+  collection,
+  addDoc,
+  serverTimestamp,
+  getDocs,
+  updateDoc,
+  doc,
+  onSnapshot,
+  where,
+  query,
+  orderBy,
+} from "firebase/firestore";
 
 const generateOrderNumber = () => {
   return Math.floor(100000 + Math.random() * 900000);
@@ -38,14 +49,39 @@ export const updateOrderStatus = async (orderId, orderStatus) => {
   })
 }
 
+// export const subscribeToOrders = (onOrders, onError) => {
+//   return onSnapshot(
+//     collection(db, "orders"), // Use your actual collection name
+//     (snapshot) => {
+//       const orders = snapshot.docs.map((doc) => ({
+//         ...doc.data(),
+//         id: doc.id,
+//       }));
+
+//       onOrders(orders);
+//     },
+//     onError
+//   );
+// };
 export const subscribeToOrders = (onOrders, onError) => {
+  const ordersQuery = query(
+    collection(db, "orders"),
+    orderBy("orderedAt", "desc")
+  );
+
   return onSnapshot(
-    collection(db, "orders"), // Use your actual collection name
+    ordersQuery,
     (snapshot) => {
+      snapshot.docChanges().forEach((change) => {
+        console.log("Order change:", change.type, change.doc.id);
+      });
+
       const orders = snapshot.docs.map((doc) => ({
         ...doc.data(),
         id: doc.id,
       }));
+
+      console.log("Total orders:", orders.length);
 
       onOrders(orders);
     },
