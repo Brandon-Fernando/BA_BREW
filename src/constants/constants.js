@@ -96,7 +96,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Gingerbread",
     type: "espresso",
-    imgSrc: "/Group 178.png",
+    imgSrc: "/Drinks/gingerbread.svg",
+    shadowSrc: "/Drinks/gingerbread-shadow.png",
     menu: "specialty coffees"
   },
   {
@@ -201,7 +202,8 @@ export const CLASSIC_COFFEES = [
     id: "americano", 
     title: "Americano", 
     options: CUSTOMIZE_OPTIONS, 
-    menu: "classic coffees"
+    menu: "classic coffees", 
+    imgSrc: "/Drinks/americano.svg"
   }
 ]
 
