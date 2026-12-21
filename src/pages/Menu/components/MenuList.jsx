@@ -53,7 +53,7 @@ const MenuList = ({path, menu}) => {
           {menu.map((drink, index) => (
               <Link
                 key={drink.id}
-                className="drink-link"
+                className={`drink-link ${drink.id}`}
                 to={`/menu/${path}/${drink.id}`}
               >
                 <div className="drink-card-bg-wrapper">
@@ -66,7 +66,7 @@ const MenuList = ({path, menu}) => {
                     className={`drink-imgs ${drink.id}`}
                   />
                   <div className="drink-card-bg" />
-                  <div className={`drink-shadow ${drink.id}`} />
+                  {/* <div className={`drink-shadow ${drink.id}`} /> */}
                 </div>
                 <span className="drink-title">{drink.title}</span>
               </Link>

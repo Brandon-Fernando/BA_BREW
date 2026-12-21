@@ -4,12 +4,14 @@ import { useOutletContext, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { drinkBgSlide, drinkSlide, slideUpButton, staggerChildren, staggerContainer } from "../../animations/motionVariants";
 import Customize from "./components/Customize";
-import { SPECIALTY_LATTES } from "../../constants/constants";
+import { CLASSIC_COFFEES, OTHER_DRINKS, SPECIALTY_LATTES } from "../../constants/constants";
 import { useState } from "react";
 import { useCart } from "../../context/CartContext";
 
 const MENU_TYPE = {
   "specialty-lattes": SPECIALTY_LATTES,
+  "classic-coffees": CLASSIC_COFFEES,
+  "other-drinks": OTHER_DRINKS
 }
 
 const DrinkPage = () => {
@@ -27,7 +29,7 @@ const DrinkPage = () => {
         group.label,
         group.label === "cold foam"
           ? drink.defaultColdFoam ?? group.options[0]
-          : group.options[0]
+          : group.options[0], 
       ])
     )
   );
@@ -71,7 +73,11 @@ const DrinkPage = () => {
           initial="hidden"
           animate="visible"
         >
-          <img src={drink.shadowSrc} alt="" className="drink-image"/>
+          {menuOption === "specialty-lattes" ? (
+            <img src={drink.shadowSrc} alt="" className="drink-image"/>
+          ) : (
+            <img src={drink.imgSrc} alt="" className="drink-image"/>
+          )}
 
           {/* <div className="main-drink-shadow"/> */}
         </motion.div>

@@ -2,14 +2,9 @@ import { motion } from "motion/react";
 import { menuCategory, slideInFromLeft, staggerChildren, staggerContainer } from "../../../animations/motionVariants";
 
 const MenuCategories = ({categories, chosenCategory, setChosenCategory}) => {
-  console.log(chosenCategory)
+
   return(
-    <motion.div 
-      variants={slideInFromLeft} 
-      className="menu-categories-container"
-      initial="hidden"
-      animate="visible"
-    >
+    <div className="menu-categories-container">
       {categories.map((category) => (
         <div className="category-card-wrapper">
           <motion.div
@@ -30,7 +25,7 @@ const MenuCategories = ({categories, chosenCategory, setChosenCategory}) => {
         </div>
        
       ))}
-    </motion.div>
+    </div>
   )
 }
 

@@ -1,7 +1,6 @@
-import { title } from "motion/react-client";
-
 const ESPRESSO = ["2 shots", "1 shot"];
 const TYPE = ["iced", "hot"];
+const WHIPPED_CREAM = ["none", "yes"]
 const COLD_FOAM = [
 	"None",
 	"Vanilla", 
@@ -19,27 +18,60 @@ const DAIRY = [
   "Oat Milk"
 ];
 
+export const LATTE_OPTIONS = [
+  { label: "shot options", options: ESPRESSO },
+  { label: "type", options: TYPE },
+  { label: "dairy", options: DAIRY },
+  { label: "cold foam", options: COLD_FOAM }
+];
+
+export const CAPPUCCINO_OPTIONS = [
+  { label: "shot options", options: ESPRESSO },
+  { label: "type", options: ["hot"] },
+  { label: "dairy", options: DAIRY }
+];
+
+export const MOCHA_OPTIONS = LATTE_OPTIONS;
+
+export const AMERICANO_OPTIONS = [
+  { label: "shot options", options: ESPRESSO },
+  { label: "type", options: TYPE },
+  { label: "splash of milk", options: ["None", ...DAIRY] }
+];
+
 export const CUSTOMIZE_OPTIONS = [
-  {
-    label: "shot options", 
-    options: ESPRESSO
-  }, 
+  { label: "shot options", options: ESPRESSO }, 
+  { label: "type", options: TYPE}, 
+  { label: "dairy", options: DAIRY },
+  { label: "cold foam", options: COLD_FOAM }
+];
 
-  {
-    label: "type", 
-    options: TYPE
-  }, 
-
-  {
-    label: "dairy", 
-    options: DAIRY
-  },
-
-  { 
-    label: "cold foam", 
-    options: COLD_FOAM
-  }
+export const HOT_CHOCOLATE_OPTIONS = [
+  { label: "dairy", options: DAIRY },
+  { label: "whipped cream", options: WHIPPED_CREAM}
 ]
+
+const TIRAMISU_OPTIONS = [
+  { label: "shot options", options: ESPRESSO },
+  { label: "type", options: ["iced"] },
+  { label: "dairy", options: DAIRY },
+  { label: "cold foam", options: ["Tiramisu"] }
+];
+
+const BLUEBERRY_OPTIONS = CUSTOMIZE_OPTIONS.map(option =>
+  option.label === "dairy"
+    ? { ...option, options: ["blueberry cereal milk (2%)"] }
+    : option
+);
+
+const getMatchaOptions = (types = TYPE) => [
+  { label: "type", options: types },
+  { label: "dairy", options: DAIRY },
+  { label: "cold foam", options: COLD_FOAM }
+];
+
+export const MATCHA_OPTIONS = getMatchaOptions();
+const STRAWBERRY_MATCHA_OPTIONS = getMatchaOptions(["iced"]);
 
 export const SPECIALTY_LATTES = [
   {
@@ -55,6 +87,7 @@ export const SPECIALTY_LATTES = [
     id: "tiramisu-latte", 
     title: "Tiramisu Latte", 
     options: CUSTOMIZE_OPTIONS, 
+    options: TIRAMISU_OPTIONS, 
     defaultColdFoam: "Tiramisu", 
     type: "espresso", 
     imgSrc: "/Drinks/tiramisu.png",
@@ -104,6 +137,7 @@ export const SPECIALTY_LATTES = [
     id: "blueberry latte", 
     title: "Blueberry Latte", 
     options: CUSTOMIZE_OPTIONS, 
+    options: BLUEBERRY_OPTIONS, 
     defaultColdFoam: "Blueberry",
     type: "espresso",
     imgSrc: "/Drinks/blueberry.png",
@@ -142,7 +176,7 @@ export const SPECIALTY_LATTES = [
   {
     id: "strawberry-matcha-latte", 
     title: "Strawberry Matcha Latte", 
-    options: CUSTOMIZE_OPTIONS, 
+    options: STRAWBERRY_MATCHA_OPTIONS, 
     type: "matcha", 
     imgSrc: "/Drinks/strawberry-matcha.png",
     shadowSrc: "/Drinks/strawberry-matcha-shadow.png",
@@ -151,7 +185,7 @@ export const SPECIALTY_LATTES = [
   {
     id: "coconut-matcha-latte", 
     title: "Coconut Matcha Latte", 
-    options: CUSTOMIZE_OPTIONS,
+    options: MATCHA_OPTIONS,
     type: "matcha", 
     imgSrc: "/Drinks/coconut-matcha.png",
     shadowSrc: "/Drinks/coconut-matcha-shadow.png",
@@ -160,19 +194,12 @@ export const SPECIALTY_LATTES = [
   {
     id: "vanilla-matcha-latte", 
     title: "Vanilla Matcha Latte", 
-    options: CUSTOMIZE_OPTIONS, 
+    options: MATCHA_OPTIONS, 
     type: "matcha", 
     imgSrc: "/Drinks/vanilla-matcha.png",
     shadowSrc: "/Drinks/vanilla-matcha-shadow.png",
     menu: "specialty coffees", 
   },
-  { 
-    id: "chai-latte", 
-    title: "Chai Latte", 
-    type: "chai", 
-    imgSrc: "/Group 178.png",
-    menu: "speicalty coffees"
-  }
 ]
 
 
@@ -182,28 +209,28 @@ export const CLASSIC_COFFEES = [
     title: "Latte", 
     options: CUSTOMIZE_OPTIONS, 
     menu: "classic coffees", 
-    imgSrc: "/Drinks/latte.svg"
+    imgSrc: "/Drinks/latte.png"
   }, 
   {
     id: "cappuccino", 
     title: "Cappuccino", 
     options: CUSTOMIZE_OPTIONS,
     menu: "classic coffees", 
-    imgSrc: "/Drinks/cappuccino.svg"
+    imgSrc: "/Drinks/cappuccino.png"
   }, 
   {
     id: "mocha", 
     title: "Mocha", 
     options: CUSTOMIZE_OPTIONS, 
     menu: "classic coffees",
-    imgSrc: "/Drinks/hot-chocolate.svg"
+    imgSrc: "/Drinks/mocha.png"
   },
   {
     id: "americano", 
     title: "Americano", 
     options: CUSTOMIZE_OPTIONS, 
     menu: "classic coffees", 
-    imgSrc: "/Drinks/americano.svg"
+    imgSrc: "/Drinks/americano.png"
   }
 ]
 
@@ -211,13 +238,94 @@ export const OTHER_DRINKS = [
   {
     id: "hot-chocolate", 
     title: "Hot Chocolate",
+    options: HOT_CHOCOLATE_OPTIONS, 
     menu: "other drinks", 
-    imgSrc: "/Drinks/hot-chocolate.svg"
+    imgSrc: "/Drinks/hot-chocolate.png"
   }, 
-  // {
-  //   id: "thai-iced-tea", 
-  //   title: "Thai Iced Tea", 
-  //   menu: "other drinks",
-  //   imgSrc: "/Drinks/teddy-graham.svg"
-  // }, 
 ]
+
+
+{/* 
+
+VANILLA 
+  - 1.5 tbs vanilla bean syrup
+  - 1 tbs vanilla bean creamer 
+  - CUSTOMIZATION
+    - regular
+  
+TIRAMISU 
+  - 1.5 tbs vanilla bean syrup
+  - chocolate sauce drizzle around cup
+  - cold foam 
+    - marscapone (big scoop)
+    - heavy cream / milk 
+    - 1 tbs vanilla bean syrup 
+    - cocao powder
+
+COOKIE BUTTER 
+  - smear cookie butter around cup
+  - 2 tbs cookie butter (melted)
+  - 1 scoop brown sugar
+  - cold foam 
+    - cookie butter creamer 1 tbs 
+    - heavy cream / milk
+
+MAPLE CINNAMON 
+  - 1.5 tbs maple syrup 
+  - couple taps of cinnamon 
+  - cold foam 
+    - 1 tbs maple syrup
+    - cinnamon 
+    - heavy cream / milk 
+
+SALTED CARAMEL 
+  - 1.5 tbs salted caramel syrup 
+  - drizzle caramel around cup 
+  - cold foam 
+    - 1 tbs salted caramel sryup
+    - heavy cream / milk 
+
+  GINGERBREAD 
+  - 1.5 tbs gingerbread syrup
+  - cold foam 
+    - 1 tbs gingerbread syrup
+    - heavy cream / milk 
+    - gingerbread crumble 
+
+BLUEBERRY 
+  - 1 tbs blueberry syrup
+  - blueberry cereal milk 
+  - cold foam 
+    - blueberry syrup
+    - heavy cream / milk 
+    
+TEDDY GRAHAM 
+  - 1 tbs vanilla bean syrup
+  - 3 to 4 swirls of honey
+  - cinnamon 
+  - cold foam 
+    - 1 tbs vanilla 
+    - 2 swirls of honey
+    - graham cracker crumbs 
+
+COCONUT 
+  - 1.5 tbs coconut syrup
+  - cold foam 
+    - 1 tbs coconut syrup
+    - coconut shreds
+
+SPANISH 
+  - 2 tbs condensed milk 
+
+STRAWBERRY MATCHA 
+  - 2 tbs strawberry syrup
+  - 1 tbs vanilla syrup
+
+COCONUT MATCHA 
+  - 1 tbs coconut syrup
+
+VANILLA 
+  - 1 tbs vanilla syrup
+
+
+*/}

@@ -134,6 +134,8 @@ const titlesByPath = {
   "/": "Home",
   "/menu": "Menu",
   "/menu/specialty-lattes": "Specialty Lattes",
+  "/menu/classic-coffees": "Classic Coffees",
+  "/menu/other-drinks": "Other Drinks",
   "/cart": "Your Cart",
   "/checkout": "Checkout",
   "/track": "Track",
@@ -150,13 +152,11 @@ const Header = ({
   const { cart } = useCart();
   const { pathname } = useLocation();
 
-  // ROUTE MATCHES
-  const specialtyMatch = useMatch("/menu/specialty-lattes/*");
+  const menuMatch = useMatch("/menu/:menuOption/*");
   const trackOrderMatch = useMatch("/track/:orderId");
 
-  // HEADER TITLE
-  const titlePath = specialtyMatch
-    ? "/menu/specialty-lattes"
+  const titlePath = menuMatch
+    ? `/menu/${menuMatch.params.menuOption}`
     : trackOrderMatch
     ? "/track/:orderId"
     : pathname;

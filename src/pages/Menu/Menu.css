@@ -372,6 +372,10 @@
   outline: none;
 }
 
+.drink-link.hot-chocolate{
+  max-width: 400px;
+}
+
 
 .drink-card-bg-wrapper{
   display: flex;
@@ -387,10 +391,10 @@
   z-index: 3;
 }
 
-.drink-imgs.hot-chocolate, .drink-imgs.mocha, .drink-imgs.cappuccino, .drink-imgs.latte, .drink-imgs.americano{
-  height: 8rem;
-  margin-bottom: 1rem;
-}
+/* .drink-imgs.hot-chocolate, .drink-imgs.mocha, .drink-imgs.cappuccino, .drink-imgs.latte, .drink-imgs.americano{
+  height: 9rem;
+  margin-bottom: 0.5rem;
+} */
 
 .drink-card-bg{
   background-color: #E1D3BF;

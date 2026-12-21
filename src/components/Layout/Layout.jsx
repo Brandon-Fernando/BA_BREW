@@ -27,7 +27,7 @@ const Layout = () => {
   //   window.scrollTo(0, 0);
   // }, [location.pathname]);
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    window.scrollTo({ top: -4, left: 0, behavior: "instant" });
   }, [location.pathname]);
 
   useEffect(() => {
