@@ -1,5 +1,6 @@
 const ESPRESSO = ["2 shots", "1 shot"];
 const TYPE = ["iced", "hot"];
+const HOT_DEFAULT = ["hot", "iced"]
 const WHIPPED_CREAM = ["none", "yes"]
 const COLD_FOAM = [
 	"None",
@@ -20,7 +21,7 @@ const DAIRY = [
 
 export const LATTE_OPTIONS = [
   { label: "shot options", options: ESPRESSO },
-  { label: "type", options: TYPE },
+  { label: "type", options: HOT_DEFAULT },
   { label: "dairy", options: DAIRY },
   { label: "cold foam", options: COLD_FOAM }
 ];
@@ -207,21 +208,21 @@ export const CLASSIC_COFFEES = [
   {
     id: "latte", 
     title: "Latte", 
-    options: CUSTOMIZE_OPTIONS, 
+    options: LATTE_OPTIONS, 
     menu: "classic coffees", 
     imgSrc: "/Drinks/latte.png"
   }, 
   {
     id: "cappuccino", 
     title: "Cappuccino", 
-    options: CUSTOMIZE_OPTIONS,
+    options: CAPPUCCINO_OPTIONS,
     menu: "classic coffees", 
     imgSrc: "/Drinks/cappuccino.png"
   }, 
   {
     id: "mocha", 
     title: "Mocha", 
-    options: CUSTOMIZE_OPTIONS, 
+    options: MOCHA_OPTIONS, 
     menu: "classic coffees",
     imgSrc: "/Drinks/mocha.png"
   },
