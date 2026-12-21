@@ -1,6 +1,6 @@
 import { title } from "motion/react-client";
 
-const ESPRESSO = ["1 shot", "2 shots"];
+const ESPRESSO = ["2 shots", "1 shot"];
 const TYPE = ["iced", "hot"];
 const COLD_FOAM = [
 	"None",

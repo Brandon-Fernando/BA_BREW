@@ -24,11 +24,13 @@ const DrinkPage = () => {
   const [customizations, setCustomizations] = useState(() => 
     Object.fromEntries(
       drink.options.map((group) => [
-        group.label, 
-        group.options[0]
+        group.label,
+        group.label === "cold foam"
+          ? drink.defaultColdFoam ?? group.options[0]
+          : group.options[0]
       ])
     )
-  )
+  );
 
   const updateCustomization = (label, value) => {
     setCustomizations((prev) => ({
@@ -75,26 +77,27 @@ const DrinkPage = () => {
         </motion.div>
       </div>
 
-      {/* DRINK TITLE / DESCRIPTION */}
-      <motion.div variants={staggerChildren} className="drink-title-wrapper">
-        <span className="main-drink-title">{drink.title}</span>
+      <div className="drink-body">
+        {/* DRINK TITLE / DESCRIPTION */}
+        <motion.div variants={staggerChildren} className="drink-title-wrapper">
+          <span className="main-drink-title">{drink.title}</span>
 
-        <span className="drink-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </span>
-      </motion.div>
+          <span className="drink-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </span>
+        </motion.div>
 
-      {/* CUSTOMIZE DRINK  */}
-      <motion.div variants={staggerChildren}>
-        <Customize 
-          options={drink.options}
-          selections={customizations}
-          onChange={updateCustomization}
-        />
+        {/* CUSTOMIZE DRINK  */}
+        <motion.div variants={staggerChildren}>
+          <Customize 
+            options={drink.options}
+            selections={customizations}
+            onChange={updateCustomization}
+          />
       </motion.div>
-     
+      </div>
 
       {/* FOOTER  */}
       <div
-        className="footer"
+        className="footer drink-page-footer"
         // style={{ visibility: overlayOpen ? "hidden" : "visible" }}
       >
         <motion.button 
