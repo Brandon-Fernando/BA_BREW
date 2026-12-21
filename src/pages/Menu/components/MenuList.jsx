@@ -50,14 +50,21 @@ const MenuList = ({path, menu}) => {
     <AnimatePresence mode="wait">
       <motion.div variants={staggerChildren} initial="hidden" animate="visible" className="menu-list-container" key={path}>
         <div className="drink-menu-card-container">
-          {menu.map((drink) => (
+          {menu.map((drink, index) => (
               <Link
                 key={drink.id}
                 className="drink-link"
                 to={`/menu/${path}/${drink.id}`}
               >
                 <div className="drink-card-bg-wrapper">
-                  <img src={drink.imgSrc} alt="" className={`drink-imgs ${drink.id}`} />
+                  {/* <img src={drink.imgSrc} alt="" className={`drink-imgs ${drink.id}`} /> */}
+                  <img
+                    src={drink.imgSrc}
+                    alt={drink.title}
+                    loading={index < 4 ? "eager" : "lazy"}
+                    decoding="async"
+                    className={`drink-imgs ${drink.id}`}
+                  />
                   <div className="drink-card-bg" />
                   <div className={`drink-shadow ${drink.id}`} />
                 </div>

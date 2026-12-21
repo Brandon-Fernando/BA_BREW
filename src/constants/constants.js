@@ -47,7 +47,7 @@ export const SPECIALTY_LATTES = [
     title: "Vanilla Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/vanilla.svg",
+    imgSrc: "/Drinks/vanilla.png",
     shadowSrc: "/Drinks/vanilla-shadow.png",
     menu: "specialty coffees", //regular picture
   },
@@ -57,7 +57,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Tiramisu", 
     type: "espresso", 
-    imgSrc: "/Drinks/tiramisu.svg",
+    imgSrc: "/Drinks/tiramisu.png",
     shadowSrc: "/Drinks/tiramisu-shadow.png",
     menu: "specialty coffees"
   },
@@ -67,7 +67,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Cookie Butter",
     type: "espresso",
-    imgSrc: "/Drinks/cookie-butter.svg",
+    imgSrc: "/Drinks/cookie-butter.png",
     shadowSrc: "/Drinks/cookie-butter-shadow.png",
     menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
@@ -77,7 +77,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Maple Cinnamon",
     type: "espresso",
-    imgSrc: "/Drinks/maple-cinnamon.svg",
+    imgSrc: "/Drinks/maple-cinnamon.png",
     shadowSrc: "/Drinks/maple-cinnamon-shadow.png",
     menu: "specialty coffees" //picture w/ maple cinnamon cold foam(cinnamon)
   }, 
@@ -86,7 +86,7 @@ export const SPECIALTY_LATTES = [
     title: "Salted Caramel Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/salted-caramel.svg",
+    imgSrc: "/Drinks/salted-caramel.png",
     shadowSrc: "/Drinks/salted-caramel-shadow.png",
     menu: "specialty coffees" 
   }, 
@@ -96,7 +96,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Gingerbread",
     type: "espresso",
-    imgSrc: "/Drinks/gingerbread.svg",
+    imgSrc: "/Drinks/gingerbread.png",
     shadowSrc: "/Drinks/gingerbread-shadow.png",
     menu: "specialty coffees"
   },
@@ -106,7 +106,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Blueberry",
     type: "espresso",
-    imgSrc: "/Drinks/blueberry.svg",
+    imgSrc: "/Drinks/blueberry.png",
     shadowSrc: "/Drinks/blueberry-shadow.png",
     menu: "specialty coffees" //smear blueberry syrup with cold foam 
   },
@@ -116,7 +116,7 @@ export const SPECIALTY_LATTES = [
     defaultColdFoam: "Teddy Graham",
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/teddy-graham.svg",
+    imgSrc: "/Drinks/teddy-graham.png",
     shadowSrc: "/Drinks/teddy-graham-shadow.png",
     menu: "specialty coffees" //regular picture
   }, 
@@ -126,7 +126,7 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Coconut",
     type: "espresso",
-    imgSrc: "/Drinks/coconut.svg",
+    imgSrc: "/Drinks/coconut.png",
     shadowSrc: "/Drinks/coconut-shadow.png",
     menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
   }, 
@@ -135,7 +135,7 @@ export const SPECIALTY_LATTES = [
     title: "Spanish Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/spanish.svg",
+    imgSrc: "/Drinks/spanish.png",
     shadowSrc: "/Drinks/spanish-shadow.png",
     menu: "spcialty coffees"
   }, 
@@ -144,7 +144,7 @@ export const SPECIALTY_LATTES = [
     title: "Strawberry Matcha Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "matcha", 
-    imgSrc: "/Drinks/strawberry-matcha.svg",
+    imgSrc: "/Drinks/strawberry-matcha.png",
     shadowSrc: "/Drinks/strawberry-matcha-shadow.png",
     menu: "specialty coffees", 
   },
@@ -153,7 +153,7 @@ export const SPECIALTY_LATTES = [
     title: "Coconut Matcha Latte", 
     options: CUSTOMIZE_OPTIONS,
     type: "matcha", 
-    imgSrc: "/Drinks/coconut-matcha.svg",
+    imgSrc: "/Drinks/coconut-matcha.png",
     shadowSrc: "/Drinks/coconut-matcha-shadow.png",
     menu: "specialty coffees", 
   },
@@ -162,7 +162,7 @@ export const SPECIALTY_LATTES = [
     title: "Vanilla Matcha Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "matcha", 
-    imgSrc: "/Drinks/vanilla-matcha.svg",
+    imgSrc: "/Drinks/vanilla-matcha.png",
     shadowSrc: "/Drinks/vanilla-matcha-shadow.png",
     menu: "specialty coffees", 
   },

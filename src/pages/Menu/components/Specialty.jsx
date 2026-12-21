@@ -76,14 +76,20 @@ const Specialty = ({path, menu}) => {
           <div className="drink-menu-card-container">
             {menu
               .filter((drink) => drink.type === "espresso")
-              .map((drink) => (
+              .map((drink, index) => (
                 <Link
                   key={drink.id}
                   className="drink-link"
                   to={`/menu/${path}/${drink.id}`}
                 >
                   <div className="drink-card-bg-wrapper">
-                    <img src={drink.imgSrc} alt="" className="drink-imgs" />
+                    <img
+                      src={drink.imgSrc}
+                      alt={drink.title}
+                      loading={index < 4 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="drink-imgs"
+                    />
                     <div className="drink-card-bg" />
                     <div className="drink-shadow" />
                   </div>
@@ -100,14 +106,20 @@ const Specialty = ({path, menu}) => {
           <div className="drink-menu-card-container">
             {menu
               .filter((drink) => drink.type === "matcha")
-              .map((drink) => (
+              .map((drink, index) => (
                 <Link
                   key={drink.id}
                   className="drink-link"
                   to={`/menu/${path}/${drink.id}`}
                 >
                   <div className="drink-card-bg-wrapper">
-                    <img src={drink.imgSrc} alt="" className="drink-imgs" />
+                    <img
+                      src={drink.imgSrc}
+                      alt={drink.title}
+                      loading={index < 4 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="drink-imgs"
+                    />
                     <div className="drink-card-bg" />
                     <div className="drink-shadow" />
                   </div>
