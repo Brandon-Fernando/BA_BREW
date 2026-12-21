@@ -35,7 +35,6 @@ const TrackOrder = () => {
   if (!order) {
     return (
       <div className="track-order-load">
-        <BackButton path="/admin/orders" text={"back"}/>
         <div className="load-track">
           <Loading isLoading={true} text={"loading order"}/>
         </div>
@@ -85,7 +84,7 @@ const TrackOrder = () => {
       </motion.div>
 
       {/* ORDER INFO CARD */}
-      <motion.div variants={staggerChildren}>
+      <motion.div className="order-inf-card" variants={staggerChildren}>
         <OrderInfoCard order={order}/>
       </motion.div>
     </motion.div>

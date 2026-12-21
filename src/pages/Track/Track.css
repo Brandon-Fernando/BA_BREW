@@ -4,6 +4,7 @@
   flex-direction: column;
   padding: 5.2rem 2rem 2rem 2rem;
   gap: 1.5rem;
+  align-items: center;
 }
 
 /* SEARCHBAR  */
@@ -13,6 +14,7 @@
   gap: 0.5rem;
   width: 100%;
   margin-top: 1rem;
+  max-width: 23rem;
 }
 
 .search-title{
@@ -76,11 +78,13 @@
 }
 
 /* SEARCH RESULT  */
-.search-results-wrapper{
+.search-results-wrapper {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   margin-top: 1rem;
+  width: 100%;
+  max-width: 23rem;
 }
 
 .search-results-title{
@@ -183,6 +187,8 @@
   gap: 1rem;
   border-radius: 50px;
   margin-top: 1rem;
+  width: 100%;
+  max-width: 23rem;
 }
 
 
@@ -195,6 +201,7 @@
   flex-direction: column;
   position: relative;
   gap: 1rem;
+  align-items: center;
 }
 
 .track-order-header{
@@ -361,12 +368,20 @@
 
 
 /* ORDER INFO CARD  */
+.order-inf-card{
+  width: 100%;
+  max-width: 23rem;
+}
+
 .order-info-card{
   display: flex;
   flex-direction: column;
   background-color: #E1D3BF;
   border-radius: 30px;
   gap: 1rem;
+  width: 100%;
+  max-width: 23rem;
+  
 }
 
 .order-info-number{

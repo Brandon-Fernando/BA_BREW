@@ -96,7 +96,7 @@ const Layout = () => {
           <>
             <motion.div 
               className="backdrop"
-              onClick={() => setMenuSidebarOpen(false)}
+              onClick={() => setCartSidebarOpen(false)}
               variants={backdropFade}
               initial="hidden"
               animate="visible"

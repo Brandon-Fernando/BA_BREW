@@ -12,6 +12,8 @@ import Loading from "../../components/Loading/Loading";
 import OrderPlaced from "./components/OrderPlaced";
 import { createOrder } from "./components/orderService";
 import { useNavigate } from "react-router-dom";
+import useIsDesktop from "../../hooks/useIsDesktop";
+import DesktopCheckout from "./DesktopCheckout";
 
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -28,6 +30,7 @@ const Checkout = () => {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const isDesktop = useIsDesktop();
 
   // VALIDATE FIELD 
   const validateField = (field, value) => {
@@ -140,8 +143,24 @@ const Checkout = () => {
 };
 
 
+if(isDesktop){
+  return(
+    <DesktopCheckout 
+      isLoading={isLoading}
+      orderPlaced={orderPlaced}
+      handleChange={handleChange}
+      values={values}
+      errors={errors}
+      handleOptIn={handleOptIn}
+      optIn={optIn}
+      handlePlaceOrder={handlePlaceOrder}
+      cart={cart}
+    />
+  )
+}
 
-  return (
+
+return (
   <AnimatePresence mode="wait">
     {isLoading ? (
       <div className="checkout-load">
@@ -151,76 +170,75 @@ const Checkout = () => {
           text="placing order"
         />
       </div>
-      
-    ) : orderPlaced ? (
-      <OrderPlaced />
-    ) : (
-      <motion.div 
-        key="checkout" 
-        className="checkout-container"
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-      >
-       <motion.img variants={staggerChildren} src="/Checkout/Checkout-Illustration.png" alt="Checkout" className="checkout-illustration"/>
-
-        {/* ORDER SUMMARY  */}
-        <motion.div variants={staggerChildren} className="order-summary-container">
-          <span className="checkout-subtitle">order summary</span>
-          
-          <div className="order-summary-wrapper">
-            {/* <OrderSummaryCard /> */}
-            {cart.map((cartItem) => (
-              <OrderSummaryCard item={cartItem}/>
-            ))}
-          </div>
-        
-        </motion.div>
-
-        <motion.div variants={staggerChildren} className="checkout-customer-wrapper">
-          <span className="checkout-subtitle">customer info</span>
-
-          <CustomerInfo 
-            handleChange={handleChange}
-            values={values}
-            errors={errors}
-          />
-          
-          {/* OPT IN  */}
-          <div className="opt-msg">
-            <div 
-              onClick={() => handleOptIn()}
-              className={`opt-btn ${optIn ? "confirmed" : ""}`}
-            >
-              {optIn && (
-                <i className="fa-solid fa-check"/>
-              )}
-            </div>
-
-            <span>Opt in to receive text message order updates (Optional)</span>
-          </div>
-        </motion.div>
-
-        {/* ORDER BUTTON  */}
-        <div
-          className="footer"
-          // style={{ visibility: overlayOpen ? "hidden" : "visible" }}
+      ) : orderPlaced ? (
+        <OrderPlaced />
+      ) : (
+        <motion.div 
+          key="checkout" 
+          className="checkout-container"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
         >
-          <motion.button 
-            className="checkout-button button red"
-            onClick={() => handlePlaceOrder()}
-            // onClick={handleTestSms}
-            // variants={slideUpCart}
-            // initial="hidden"
-            // animate="visible"
+        <motion.img variants={staggerChildren} src="/Checkout/Checkout-Illustration.png" alt="Checkout" className="checkout-illustration"/>
+
+          {/* ORDER SUMMARY  */}
+          <motion.div variants={staggerChildren} className="order-summary-container">
+            <span className="checkout-subtitle">order summary</span>
+            
+            <div className="order-summary-wrapper">
+              {/* <OrderSummaryCard /> */}
+              {cart.map((cartItem) => (
+                <OrderSummaryCard item={cartItem}/>
+              ))}
+            </div>
+          
+          </motion.div>
+
+          <motion.div variants={staggerChildren} className="checkout-customer-wrapper">
+            <span className="checkout-subtitle">customer info</span>
+
+            <CustomerInfo 
+              handleChange={handleChange}
+              values={values}
+              errors={errors}
+            />
+            
+            {/* OPT IN  */}
+            <div className="opt-msg">
+              <div 
+                onClick={() => handleOptIn()}
+                className={`opt-btn ${optIn ? "confirmed" : ""}`}
+              >
+                {optIn && (
+                  <i className="fa-solid fa-check"/>
+                )}
+              </div>
+
+              <span>Opt in to receive text message order updates (Optional)</span>
+            </div>
+          </motion.div>
+
+          {/* ORDER BUTTON  */}
+          <div
+            className="footer"
+            // style={{ visibility: overlayOpen ? "hidden" : "visible" }}
           >
-            place order
-          </motion.button>
-        </div>
-      </motion.div>
-    )}
-  </AnimatePresence>
-);
+            <motion.button 
+              className="checkout-button button red"
+              onClick={() => handlePlaceOrder()}
+              // onClick={handleTestSms}
+              // variants={slideUpCart}
+              // initial="hidden"
+              // animate="visible"
+            >
+              place order
+            </motion.button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }
 
 export default Checkout;
