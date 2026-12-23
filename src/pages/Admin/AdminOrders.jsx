@@ -57,7 +57,7 @@ const AdminOrders = () => {
     <div className="admin-orders-container">
       {/* ORDER LIST  */}
       <div className="admin-order-list-wrapper">
-        <img src="/Admin/Admin.png" alt="admin" className="admin-title"/>
+        {/* <img src="/Admin/Admin.png" alt="admin" className="admin-title"/> */}
 
         <FilterOrders filterOption={filterOption} setFilterOption={setFilterOption}/>
 
@@ -71,7 +71,7 @@ const AdminOrders = () => {
       </div>
 
       {/* SIDEBAR  */}
-      {selectedOrderId && (
+      {/* {selectedOrderId && ( */}
         <AnimatePresence mode="wait">
           <motion.div 
             className="admin-sidebar"
@@ -87,7 +87,7 @@ const AdminOrders = () => {
           </motion.div>
           
         </AnimatePresence>
-      )}
+      {/* )} */}
       
     </div>
   )

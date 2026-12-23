@@ -453,7 +453,7 @@ export const adminCards = {
     boxShadow: "0 0 0"
   }, 
   selected: {
-    scale: 1.1, 
+    scale: 1.01, 
     boxShadow: "0px 6px 0px #B4A692"
   }
 }

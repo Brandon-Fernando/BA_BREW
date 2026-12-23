@@ -3,6 +3,15 @@ import { useState } from "react";
 import { backgroundFade, buttonComplete, popupScale } from "../../../animations/motionVariants";
 
 const AdminSidebar = ({selectedOrderId, order}) => {
+  if(selectedOrderId === null){
+    return(
+      <>
+        hello
+      </>
+    )
+  }
+
+
   const ORDER_SUB_INFO = [
     { label: "Order No.", value: order.orderNumber },
     { label: "Status", value: order.status }, 
@@ -34,7 +43,6 @@ const AdminSidebar = ({selectedOrderId, order}) => {
       [id]: (previous[id] ?? 0) >= quantity ? 0 : quantity,
     }));
   }
-
 
 
   return(

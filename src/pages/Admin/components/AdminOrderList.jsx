@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getAllOrders, subscribeToOrders } from "../../Checkout/components/orderService";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { staggerContainer, staggerChildren, adminCards } from "../../../animations/motionVariants";
+import { staggerContainer, staggerChildren, adminCards, statusChange, statusChangeDot } from "../../../animations/motionVariants";
 import LoadingAnimation from "../../../components/Loading/LoadingAnimation";
 
 const AdminOrderList = ({
@@ -40,7 +40,7 @@ const AdminOrderList = ({
           whileTap={{scale: 0.9}}
         >
           {/* STATUS / BUTTON  */}
-          <div className="admin-order-status">
+          {/* <div className="admin-order-status">
             <div>
               <span className="order-status-text">{order.status}</span>
             </div>
@@ -62,7 +62,48 @@ const AdminOrderList = ({
                 minute: "2-digit",
               })
             }</span>
+          </div> */}
+          {/* INITIALS  */}
+          <div className="admin-order-initial">
+            <span>{order.customerInfo.firstName?.trim().charAt(0).toUpperCase()}</span>
+            <span>{order.customerInfo.lastName?.trim().charAt(0).toUpperCase()}</span>
           </div>
+
+          {/* CUSTOMER INFO  */}
+          <div className="admin-order-customer">
+            <span className="admin-order-time"> 
+              {order.orderedAt?.toDate().toLocaleString("en-US", {
+                month: "short",
+                day: "numeric",
+                // year: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+              })
+            }</span>
+
+            <span className="admin-order-customer-main">{order.customerInfo.firstName} {order.customerInfo.lastName}</span>
+
+            <span className="admin-order-num">Order #{order.orderNumber} • {order.cart.length} Drink(s)</span>
+          </div>
+
+          {/* STATUS  */}
+          <motion.div   
+            className="result-status"
+            variants={statusChange}
+            animate={order.status === "preparing" ? "preparing" : "completed"}
+          >
+            <motion.div 
+              className="result-status-color"
+              variants={statusChangeDot}
+              animate={order.status === "preparing" ? "preparing" : "completed"}
+            />
+  
+            <span>{order.status}</span>
+          </motion.div>
+
+          <i className="fa-solid fa-ellipsis-vertical"/>
+
+
         </motion.div>
       ))}
     </motion.div>
