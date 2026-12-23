@@ -71,7 +71,7 @@ const MenuSidebar = ({onClose, onOpenCart}) => {
       </div>
 
       <motion.img 
-        src="/Logo/SecondaryLogo.png" 
+        src="/Logo/SecondaryLogo.svg" 
         alt="" 
         className="main-logo"
         variants={staggerChildren}

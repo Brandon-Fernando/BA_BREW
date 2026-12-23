@@ -37,7 +37,7 @@
   align-items: center;
   gap: 0.5rem;
   color: #650000;
-  font-family: "Groove";
+  font-family: "Chunk";
   text-transform: uppercase;
 }
 
@@ -52,10 +52,10 @@
 }
 
 .filter{
-  font-family: "Groove";
-  text-transform: uppercase;
+  font-family: "Montserrat-Bold";
+  text-transform: capitalize;
   padding: 4px 1rem;
-  padding-top: 8px;
+  padding-top: 4px;
   font-size: 12px;
   border-radius: 50px;
 }
@@ -118,7 +118,7 @@
   flex-direction: column;
   /* display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); */
-  gap: 2rem;
+  gap: 1rem;
   
 }
 
@@ -135,17 +135,59 @@
 
 .order-card{
   background-color: #E1D3BF;
-  /* padding: 1rem; */
-  border-radius: 30px;
+  padding: 1rem;
+  border-radius: 20px;
   display: flex;
   /* gap: 3rem; */
+  gap: 1rem;
+  align-items: center;
 }
 
 .admin-order-customer{
   display: flex;
-  
+
 }
 
+.admin-order-initial{
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50px;
+  background-color: #EADDCA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Chunk";
+  text-transform: uppercase;
+  flex-shrink: 0;
+  padding-top: 4px;
+  color: #CDB3A3;
+}
+
+.admin-order-customer{
+  display: flex;
+  flex-direction: column;
+  color: #650000;
+  font-family: "Montserrat";
+  font-size: 10px;
+  gap: 3px;
+}
+
+
+.admin-order-customer-main{
+  font-family: "Montserrat-Bold";
+  font-size: 12px;
+}
+
+.result-status-btn{
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 0.5rem;
+}
+
+.result-status-btn i{
+  color: #650000;
+}
 /* 
 .admin-order-status{
   display: flex;
@@ -212,11 +254,16 @@
   margin-bottom: 0.5rem;
 }
 
+.sidebar-flname.first{
+  margin: 0.4rem 0;
+  padding-top: 4px;
+}
+
 .sidebar-flname{
   font-family: "Chunk";
   text-transform: uppercase;
-  color: #CA5050;
-  font-size: 2rem;
+  color: #650000;
+  font-size: 1.2rem;
 }
 
 .order-sub-info{

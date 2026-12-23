@@ -71,7 +71,7 @@ const AdminOrderList = ({
 
           {/* CUSTOMER INFO  */}
           <div className="admin-order-customer">
-            <span className="admin-order-time"> 
+            <span className="admin-order-time-date"> 
               {order.orderedAt?.toDate().toLocaleString("en-US", {
                 month: "short",
                 day: "numeric",
@@ -87,22 +87,23 @@ const AdminOrderList = ({
           </div>
 
           {/* STATUS  */}
-          <motion.div   
-            className="result-status"
-            variants={statusChange}
-            animate={order.status === "preparing" ? "preparing" : "completed"}
-          >
-            <motion.div 
-              className="result-status-color"
-              variants={statusChangeDot}
+          <div className="result-status-btn">
+            <motion.div   
+              className="result-status"
+              variants={statusChange}
               animate={order.status === "preparing" ? "preparing" : "completed"}
-            />
-  
-            <span>{order.status}</span>
-          </motion.div>
+            >
+              <motion.div 
+                className="result-status-color"
+                variants={statusChangeDot}
+                animate={order.status === "preparing" ? "preparing" : "completed"}
+              />
+    
+              <span>{order.status}</span>
+            </motion.div>
 
-          <i className="fa-solid fa-ellipsis-vertical"/>
-
+            <i className="fa-solid fa-ellipsis-vertical"/>
+          </div>
 
         </motion.div>
       ))}

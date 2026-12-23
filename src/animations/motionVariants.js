@@ -350,14 +350,12 @@ export const headerAnimation = {
 // FILTER 
 export const filterAnimation = {
   inactive: {
-    boxShadow: "2px 2px 0px #B4A692", 
     backgroundColor: "#E1D3BF",
-    color: "#B4A692"
+    color: "#B0887C"
   }, 
   active: {
-    boxShadow: "0px 0px 0px", 
-    backgroundColor: "#B4A692", 
-    color: "#E1D3BF", 
+    backgroundColor: "#650000", 
+    color: "#EADDCA", 
     transition: {
       duration: 0.2, 
       ease: "easeInOut"

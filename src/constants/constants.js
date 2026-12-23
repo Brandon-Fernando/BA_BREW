@@ -15,9 +15,15 @@ const COLD_FOAM = [
 ];
 const DAIRY = [
   "Whole Milk", 
-  "2% Milk", 
+  "2% Milk (Lactose Free)", 
   "Oat Milk"
 ];
+
+const MATCHA_DAIRY = [
+  "Oat Milk (Recommended)", 
+  "Whole Milk", 
+  "2% Milk (Lactose Free)"
+]
 
 export const LATTE_OPTIONS = [
   { label: "shot options", options: ESPRESSO },
@@ -67,7 +73,7 @@ const BLUEBERRY_OPTIONS = CUSTOMIZE_OPTIONS.map(option =>
 
 const getMatchaOptions = (types = TYPE) => [
   { label: "type", options: types },
-  { label: "dairy", options: DAIRY },
+  { label: "dairy", options: MATCHA_DAIRY },
   { label: "cold foam", options: COLD_FOAM }
 ];
 

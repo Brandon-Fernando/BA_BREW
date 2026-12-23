@@ -30,7 +30,7 @@ const CartSidebar = ({onClose}) => {
 			{/* TITLE  */}
 			<div className="cart-title-wrapper">
         <div className="cart-title-logo-wrapper">
-          <img src="/Logo/SecondaryLogo.png" alt="Logo" className="cart-title-logo"/>
+          <img src="/Logo/SecondaryLogo.svg" alt="Logo" className="cart-title-logo"/>
           <div className="header-break" />
           <span className="cart-title">Cart {cart.length > 0 ? `(${cart.length})` : ""}</span>
         </div>

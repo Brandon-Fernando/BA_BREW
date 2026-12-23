@@ -1,13 +1,14 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { backgroundFade, buttonComplete, popupScale } from "../../../animations/motionVariants";
+import { backgroundFade, buttonComplete, popupScale, statusChange, statusChangeDot} from "../../../animations/motionVariants";
+
 
 const AdminSidebar = ({selectedOrderId, order}) => {
   if(selectedOrderId === null){
     return(
-      <>
-        hello
-      </>
+      <div className="admin-sidebar-empty-state">
+        <img src="/Checkout/checkout-popup-illustration.png" alt="" />
+      </div>
     )
   }
 
@@ -48,10 +49,21 @@ const AdminSidebar = ({selectedOrderId, order}) => {
   return(
     <>
       {/* HEADER  */}
-      <span className="sidebar-date">Nov 23, 11:11 AM</span>
+      <motion.div   
+        className="result-status"
+        variants={statusChange}
+        animate={order.status === "preparing" ? "preparing" : "completed"}
+      >
+        <motion.div 
+          className="result-status-color"
+          variants={statusChangeDot}
+          animate={order.status === "preparing" ? "preparing" : "completed"}
+        />
 
-      <span className="sidebar-flname">{order.customerInfo.firstName}</span>
-      <span className="sidebar-flname">{order.customerInfo.lastName}</span>
+        <span>{order.status}</span>
+      </motion.div>
+      <span className="sidebar-flname first">{order.customerInfo.firstName} {order.customerInfo.lastName}</span>
+      {/* <span className="sidebar-flname">{order.customerInfo.lastName}</span> */}
 
       <div className="order-sub-info">
         {ORDER_SUB_INFO.map((info) => (
