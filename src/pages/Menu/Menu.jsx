@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import MenuCategories from "./components/MenuCategories";
 import MenuList from "./components/MenuList";
 import Specialty from "./components/Specialty";
@@ -13,20 +13,20 @@ const MENU_CATEGORIES = [
   {
     label: "Specialty Lattes",
     key: "specialty-lattes",
-    lightImg: "/MenuCategories/specialty-light.png",
-    darkImg: "/MenuCategories/specialty-dark.png",
+    lightImg: "/MenuCategories/specialty-light.webp",
+    darkImg: "/MenuCategories/specialty-dark.webp",
   },
   {
     label: "Classic Coffees",
     key: "classic-coffees",
-    lightImg: "/MenuCategories/classic-light.png",
-    darkImg: "/MenuCategories/classic-dark.png",
+    lightImg: "/MenuCategories/classic-light.webp",
+    darkImg: "/MenuCategories/classic-dark.webp",
   },
   {
     label: "Other Drinks",
     key: "other-drinks",
-    lightImg: "/MenuCategories/other-light.png",
-    darkImg: "/MenuCategories/other-dark.png",
+    lightImg: "/MenuCategories/other-light.webp",
+    darkImg: "/MenuCategories/other-dark.webp",
   },
 ];
 
@@ -37,7 +37,18 @@ const MENU_TYPE = {
 };
 
 const Menu = () => {
-  const [chosenCategory, setChosenCategory] = useState("specialty-lattes");
+  const [chosenCategory, setChosenCategory] =
+    useState("specialty-lattes");
+
+  useEffect(() => {
+    MENU_CATEGORIES.forEach(({ lightImg, darkImg }) => {
+      [lightImg, darkImg].forEach((src) => {
+        const img = new Image();
+        img.fetchPriority = "low";
+        img.src = src;
+      });
+    });
+  }, []);
 
   const menu = MENU_TYPE[chosenCategory];
 

@@ -80,8 +80,8 @@ export const SPECIALTY_LATTES = [
     title: "Vanilla Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/vanilla.png",
-    shadowSrc: "/Drinks/vanilla-shadow.png",
+    imgSrc: "/Drinks/vanilla.webp",
+    shadowSrc: "/Drinks/vanilla-shadow.webp",
     menu: "specialty coffees", //regular picture
   },
   {
@@ -91,8 +91,8 @@ export const SPECIALTY_LATTES = [
     options: TIRAMISU_OPTIONS, 
     defaultColdFoam: "Tiramisu", 
     type: "espresso", 
-    imgSrc: "/Drinks/tiramisu.png",
-    shadowSrc: "/Drinks/tiramisu-shadow.png",
+    imgSrc: "/Drinks/tiramisu.webp",
+    shadowSrc: "/Drinks/tiramisu-shadow.webp",
     menu: "specialty coffees"
   },
   {
@@ -101,8 +101,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Cookie Butter",
     type: "espresso",
-    imgSrc: "/Drinks/cookie-butter.png",
-    shadowSrc: "/Drinks/cookie-butter-shadow.png",
+    imgSrc: "/Drinks/cookie-butter.webp",
+    shadowSrc: "/Drinks/cookie-butter-shadow.webp",
     menu: "specialty coffees" //regular picture but smear cookie butter around cup
   }, 
   {
@@ -111,8 +111,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Maple Cinnamon",
     type: "espresso",
-    imgSrc: "/Drinks/maple-cinnamon.png",
-    shadowSrc: "/Drinks/maple-cinnamon-shadow.png",
+    imgSrc: "/Drinks/maple-cinnamon.webp",
+    shadowSrc: "/Drinks/maple-cinnamon-shadow.webp",
     menu: "specialty coffees" //picture w/ maple cinnamon cold foam(cinnamon)
   }, 
   {
@@ -120,8 +120,8 @@ export const SPECIALTY_LATTES = [
     title: "Salted Caramel Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/salted-caramel.png",
-    shadowSrc: "/Drinks/salted-caramel-shadow.png",
+    imgSrc: "/Drinks/salted-caramel.webp",
+    shadowSrc: "/Drinks/salted-caramel-shadow.webp",
     menu: "specialty coffees" 
   }, 
   {
@@ -130,8 +130,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Gingerbread",
     type: "espresso",
-    imgSrc: "/Drinks/gingerbread.png",
-    shadowSrc: "/Drinks/gingerbread-shadow.png",
+    imgSrc: "/Drinks/gingerbread.webp",
+    shadowSrc: "/Drinks/gingerbread-shadow.webp",
     menu: "specialty coffees"
   },
   {
@@ -141,8 +141,8 @@ export const SPECIALTY_LATTES = [
     options: BLUEBERRY_OPTIONS, 
     defaultColdFoam: "Blueberry",
     type: "espresso",
-    imgSrc: "/Drinks/blueberry.png",
-    shadowSrc: "/Drinks/blueberry-shadow.png",
+    imgSrc: "/Drinks/blueberry.webp",
+    shadowSrc: "/Drinks/blueberry-shadow.webp",
     menu: "specialty coffees" //smear blueberry syrup with cold foam 
   },
   { 
@@ -151,8 +151,8 @@ export const SPECIALTY_LATTES = [
     defaultColdFoam: "Teddy Graham",
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/teddy-graham.png",
-    shadowSrc: "/Drinks/teddy-graham-shadow.png",
+    imgSrc: "/Drinks/teddy-graham.webp",
+    shadowSrc: "/Drinks/teddy-graham-shadow.webp",
     menu: "specialty coffees" //regular picture
   }, 
   {
@@ -161,8 +161,8 @@ export const SPECIALTY_LATTES = [
     options: CUSTOMIZE_OPTIONS, 
     defaultColdFoam: "Coconut",
     type: "espresso",
-    imgSrc: "/Drinks/coconut.png",
-    shadowSrc: "/Drinks/coconut-shadow.png",
+    imgSrc: "/Drinks/coconut.webp",
+    shadowSrc: "/Drinks/coconut-shadow.webp",
     menu: "specialty coffees" //picutre w/ coconut cold foam(coconut flakes)
   }, 
   {
@@ -170,8 +170,8 @@ export const SPECIALTY_LATTES = [
     title: "Spanish Latte", 
     options: CUSTOMIZE_OPTIONS, 
     type: "espresso",
-    imgSrc: "/Drinks/spanish.png",
-    shadowSrc: "/Drinks/spanish-shadow.png",
+    imgSrc: "/Drinks/spanish.webp",
+    shadowSrc: "/Drinks/spanish-shadow.webp",
     menu: "spcialty coffees"
   }, 
   {
@@ -179,8 +179,8 @@ export const SPECIALTY_LATTES = [
     title: "Strawberry Matcha Latte", 
     options: STRAWBERRY_MATCHA_OPTIONS, 
     type: "matcha", 
-    imgSrc: "/Drinks/strawberry-matcha.png",
-    shadowSrc: "/Drinks/strawberry-matcha-shadow.png",
+    imgSrc: "/Drinks/strawberry-matcha.webp",
+    shadowSrc: "/Drinks/strawberry-matcha-shadow.webp",
     menu: "specialty coffees", 
   },
   {
@@ -188,8 +188,8 @@ export const SPECIALTY_LATTES = [
     title: "Coconut Matcha Latte", 
     options: MATCHA_OPTIONS,
     type: "matcha", 
-    imgSrc: "/Drinks/coconut-matcha.png",
-    shadowSrc: "/Drinks/coconut-matcha-shadow.png",
+    imgSrc: "/Drinks/coconut-matcha.webp",
+    shadowSrc: "/Drinks/coconut-matcha-shadow.webp",
     menu: "specialty coffees", 
   },
   {
@@ -197,8 +197,8 @@ export const SPECIALTY_LATTES = [
     title: "Vanilla Matcha Latte", 
     options: MATCHA_OPTIONS, 
     type: "matcha", 
-    imgSrc: "/Drinks/vanilla-matcha.png",
-    shadowSrc: "/Drinks/vanilla-matcha-shadow.png",
+    imgSrc: "/Drinks/vanilla-matcha.webp",
+    shadowSrc: "/Drinks/vanilla-matcha-shadow.webp",
     menu: "specialty coffees", 
   },
 ]
@@ -210,28 +210,28 @@ export const CLASSIC_COFFEES = [
     title: "Latte", 
     options: LATTE_OPTIONS, 
     menu: "classic coffees", 
-    imgSrc: "/Drinks/latte.png"
+    imgSrc: "/Drinks/latte.webp"
   }, 
   {
     id: "cappuccino", 
     title: "Cappuccino", 
     options: CAPPUCCINO_OPTIONS,
     menu: "classic coffees", 
-    imgSrc: "/Drinks/cappuccino.png"
+    imgSrc: "/Drinks/cappuccino.webp"
   }, 
   {
     id: "mocha", 
     title: "Mocha", 
     options: MOCHA_OPTIONS, 
     menu: "classic coffees",
-    imgSrc: "/Drinks/mocha.png"
+    imgSrc: "/Drinks/mocha.webp"
   },
   {
     id: "americano", 
     title: "Americano", 
     options: CUSTOMIZE_OPTIONS, 
     menu: "classic coffees", 
-    imgSrc: "/Drinks/americano.png"
+    imgSrc: "/Drinks/americano.webp"
   }
 ]
 
@@ -241,7 +241,7 @@ export const OTHER_DRINKS = [
     title: "Hot Chocolate",
     options: HOT_CHOCOLATE_OPTIONS, 
     menu: "other drinks", 
-    imgSrc: "/Drinks/hot-chocolate.png"
+    imgSrc: "/Drinks/hot-chocolate.webp"
   }, 
 ]
 

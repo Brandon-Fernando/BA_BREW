@@ -200,9 +200,11 @@ const Header = ({
                 </div>
               ) : (
                 <motion.img
-                  src="/Logo/SecondaryLogo.png"
+                  src="/Logo/SecondaryLogo.svg"
                   alt="Secondary Logo"
                   className="header-logo"
+                  loading="eager"
+                  fetchPriority="high"  
                   onClick={() => navigate("/")}
                 />
               )}
