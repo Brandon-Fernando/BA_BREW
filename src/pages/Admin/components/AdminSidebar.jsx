@@ -7,6 +7,8 @@ const customizationOrder = [
   "shot options",
   "dairy",
   "cold foam",
+  "whipped cream", 
+  "splash of milk"
 ];
 
 const AdminSidebar = ({selectedOrderId, order}) => {

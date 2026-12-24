@@ -1,7 +1,7 @@
 const ESPRESSO = ["2 shots", "1 shot"];
 const TYPE = ["iced", "hot"];
 const HOT_DEFAULT = ["hot", "iced"]
-const WHIPPED_CREAM = ["none", "yes"]
+const WHIPPED_CREAM = ["no whipped cream", "whipped cream"]
 const COLD_FOAM = [
 	"None",
 	"Vanilla Cold Foam", 
@@ -236,7 +236,7 @@ export const CLASSIC_COFFEES = [
   {
     id: "americano", 
     title: "Americano", 
-    options: CUSTOMIZE_OPTIONS, 
+    options: AMERICANO_OPTIONS, 
     menu: "classic coffees", 
     imgSrc: "/Drinks/americano.webp"
   }
