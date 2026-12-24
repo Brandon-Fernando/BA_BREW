@@ -114,9 +114,7 @@ const Checkout = () => {
 
       clearCart();
 
-      if(optIn === true){
-        handleTestSms();
-      }
+      
     } catch (error) {
       console.error(error);
     } finally {
