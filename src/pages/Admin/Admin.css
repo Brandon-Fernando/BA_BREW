@@ -6,15 +6,17 @@
   width: 100%;
   height: 100dvh;
   /* gap: 5rem; */
+  align-items: center;
 }
 
 .admin-signin{
   width: 100%;
+  max-width: 400px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
+  /* justify-content: space-between; */
+  gap: 1rem;
 }
 
 .admin-signin-button{
@@ -436,3 +438,21 @@
   text-transform: uppercase;
   color: #EADDCA;
 }
+
+.order-completed-saving{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #EADDCA;
+  background-color: #B18376;
+  font-family: "Groove";
+  padding: 1rem;
+  border-radius: 50px;
+  justify-content: center;
+}
+
+.order-completed-saving span{
+  padding-top: 4px;
+}
+

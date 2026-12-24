@@ -74,6 +74,9 @@ const OrderInfoCard = ({order}) => {
                   .join(" • ")}
               </p>
             </div>
+
+            <span className="sum-qty">x{drink.quantity}</span>
+
             
           </div>
         ))}

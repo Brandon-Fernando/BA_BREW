@@ -12,7 +12,7 @@ const AdminOrders = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("");
   const [orders, setOrders] = useState([]);
-  const [order, setOrder] = useState();
+  // const [order, setOrder] = useState();
 
   useEffect(() => {
     const unsubscribe = subscribeToOrders(
@@ -38,19 +38,17 @@ const AdminOrders = () => {
  
   const [selectedOrderId, setSelectedOrderId] = useState(null);
 
-  const activeOrderId =
-    filteredOrders.find((order) => order.id === selectedOrderId)?.id 
+  const order = orders.find(
+    (order) => order.id === selectedOrderId
+  );
 
-  const handleSelect = (id, order) => {
-    if(selectedOrderId === id){
-      setSelectedOrderId(null)
-      setOrder(null)
-      return
-    }
-    setSelectedOrderId(id)
-    setOrder(order)
-  }
+  const activeOrderId = filteredOrders.find(
+    (order) => order.id === selectedOrderId
+  )?.id;
 
+  const handleSelect = (id) => {
+    setSelectedOrderId((prev) => prev === id ? null : id);
+  };
 
 
   return (
@@ -66,7 +64,7 @@ const AdminOrders = () => {
           loading={loading}
           filteredOrders={filteredOrders}
           handleSelect={handleSelect}
-          setOrder={setOrder}
+          // setOrder={setOrder}
         />
       </div>
 

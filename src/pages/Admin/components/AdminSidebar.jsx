@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { backgroundFade, staggerContainer, staggerChildren, buttonComplete, popupScale, statusChange, statusChangeDot} from "../../../animations/motionVariants";
+import { updateOrderStatus } from "../../Checkout/components/orderService";
 const customizationOrder = [
   "type",
   "shot options",
@@ -27,6 +28,7 @@ const AdminSidebar = ({selectedOrderId, order}) => {
     )
   }
 
+  console.log(order)
 
   const ORDER_SUB_INFO = [
     { label: "Order No.", value: order.orderNumber },
@@ -37,7 +39,8 @@ const AdminSidebar = ({selectedOrderId, order}) => {
                 hour: "numeric",
                 minute: "2-digit",
               }) }, 
-    { label: "Phone No.", value: order.customerInfo.phoneNumber}
+    { label: "Phone No.", value: order.customerInfo.phoneNumber}, 
+    { label: "Opt In", value: order.optText ? "Yes" : "No"}
   ];
 
   const [completedByItem, setCompletedByItem] = useState({});
@@ -64,6 +67,30 @@ const AdminSidebar = ({selectedOrderId, order}) => {
       ...previous,
       [id]: (previous[id] ?? 0) >= quantity ? 0 : quantity,
     }));
+  }
+
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  async function completeOrder() {
+    if (
+      completedDrinks !== totalDrinks ||
+      totalDrinks === 0 ||
+      saving ||
+      order.status === "completed"
+    ) return;
+
+    setSaving(true);
+    setError("");
+
+    try {
+      await updateOrderStatus(order.id, "completed");
+    } catch (err) {
+      console.error(err);
+      setError("Could not complete the order.");
+    } finally {
+      setSaving(false);
+    }
   }
 
 
@@ -157,24 +184,42 @@ const AdminSidebar = ({selectedOrderId, order}) => {
 
       {/* FOOTER  */}
       <div className="admin-sidebar-footer">
-        {isConfirm ? (
-          <div>
-            hello
+        {saving ? (
+          <div className="order-completed-saving">
+            <span>Saving...</span>
           </div>
+        ) : order.status === "completed" ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="order-completed-saving"
+          >
+            <i className="fa-solid fa-check"/>
+            <span>Order Complete</span>
+          </motion.div>
         ) : (
-          <motion.button 
+          <motion.button
             className="admin-sidebar-btn"
             variants={buttonComplete}
-            animate={completedDrinks === totalDrinks ? "complete" : "incomplete"}
+            animate={
+              completedDrinks === totalDrinks
+                ? "complete"
+                : "incomplete"
+            }
+            disabled={completedDrinks !== totalDrinks || !totalDrinks}
+            onClick={completeOrder}
           >
             {completedDrinks === totalDrinks ? (
               <span>Complete Order</span>
             ) : (
-              <span>{completedDrinks} / {totalDrinks} Completed</span>
+              <span>
+                {completedDrinks} / {totalDrinks} Completed
+              </span>
             )}
           </motion.button>
         )}
-        
+
+        {error && <span role="alert">{error}</span>}
       </div>
     </>
   )

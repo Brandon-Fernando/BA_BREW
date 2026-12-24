@@ -25,6 +25,24 @@ const AdminOrderList = ({
     )
   }
 
+  if (filteredOrders.length === 0){
+    return(
+      <motion.div
+        className="empty-cart-wrapper"
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+      >
+        <motion.img variants={staggerChildren} src="/States/Empty-State.png" alt="Empty" className="empty-cart"/>
+
+        <div className="empty-cart-msg">
+          <motion.span variants={staggerChildren} className="msg-title">empty cart</motion.span>
+          <motion.span variants={staggerChildren} className="msg-subtitle">Your drinks will show up here once you add to cart.</motion.span>
+        </div>
+      </motion.div>
+    )
+  }
+
    
   return(
     <motion.div className="admin-order-list-container">
@@ -36,7 +54,7 @@ const AdminOrderList = ({
           layout="position"
           transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
           animate={order.id === activeOrderId ? "selected" : "unselected"}
-          onClick={() => handleSelect(order.id, order)}
+          onClick={() => handleSelect(order.id)}
           whileTap={{scale: 0.9}}
         >
           {/* STATUS / BUTTON  */}

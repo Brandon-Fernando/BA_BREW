@@ -129,6 +129,12 @@
   text-transform: capitalize;
 }
 
+.sum-qty{
+  font-family: "Montserrat-Bold";
+  font-size: 10px;
+  margin-left: auto;
+}
+
 
 /* CUSTOMER INFORMAITON  */
 .checkout-customer-wrapper{
