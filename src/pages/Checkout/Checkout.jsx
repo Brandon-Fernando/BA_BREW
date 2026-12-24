@@ -54,7 +54,17 @@ const Checkout = () => {
   }
 
   const handleChange = (event) => {
-    const { name, value } = event.target;
+    const { name, value: input } = event.target;
+    let value = input;
+
+    if (name === "phoneNumber") {
+      const digits = input.replace(/\D/g, "");
+      const limit = digits.startsWith("1") ? 11 : 10;
+
+      if (digits.length > limit) return;
+
+      value = digits;
+    }
 
     setValues((previous) => ({
       ...previous,
