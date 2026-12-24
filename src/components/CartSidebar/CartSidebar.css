@@ -117,6 +117,11 @@
   width: 2rem;
 }
 
+.cart-item-drink.specialty{
+  margin-left: 8px;
+  margin-top: 10px;
+}
+
 .cart-drink-info{
   display: flex;
   flex-direction: column;

@@ -491,11 +491,10 @@ export const backgroundFade = {
 
 export const buttonComplete = {
   incomplete: {
-    backgroundColor: "#D9A699"
+    backgroundColor: "#B18376"
   }, 
   complete: {
-    backgroundColor: "#CA5050", 
-    boxShadow: "2px 2px 0px #650000"
+    backgroundColor: "#650000", 
   }
 }
 

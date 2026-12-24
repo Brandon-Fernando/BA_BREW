@@ -102,7 +102,8 @@ const Checkout = () => {
           title: item.title,
           quantity: item.quantity,
           customizations: item.customizations, 
-          img: item.imgSrc
+          img: item.menu === "specialty coffees" ? item.shadowSrc : item.imgSrc, 
+          menu: item.menu
         })),
         textOpt: optIn
       })
@@ -215,7 +216,15 @@ return (
                 )}
               </div>
 
-              <span>Opt in to receive text message order updates (Optional)</span>
+              <span>Text me when my drink is ready. (Optional)</span>
+            </div>
+
+            <span className="opt-in-msg">By checking this box, I agree to receive SMS notifications from BA Brew regarding my drink order. Two messages per completed order. Message and data rates may apply. Reply STOP to unsubscribe.</span>
+            
+            <div className="admin-sign-in">
+              <span onClick={() => navigate("/privacy-policy")}>Privacy Policy</span>
+              <div className="line"/> 
+              <span onClick={() => navigate("/terms-and-conditions")}>Terms & Conditions</span>
             </div>
           </motion.div>
 

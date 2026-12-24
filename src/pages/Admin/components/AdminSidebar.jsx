@@ -1,21 +1,42 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { backgroundFade, buttonComplete, popupScale, statusChange, statusChangeDot} from "../../../animations/motionVariants";
-
+import { backgroundFade, staggerContainer, staggerChildren, buttonComplete, popupScale, statusChange, statusChangeDot} from "../../../animations/motionVariants";
+const customizationOrder = [
+  "type",
+  "shot options",
+  "dairy",
+  "cold foam",
+];
 
 const AdminSidebar = ({selectedOrderId, order}) => {
   if(selectedOrderId === null){
     return(
-      <div className="admin-sidebar-empty-state">
-        <img src="/Checkout/checkout-popup-illustration.png" alt="" />
-      </div>
+      <motion.div
+          className="empty-cart-wrapper"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.img variants={staggerChildren} src="/Checkout/Checkout-Popup-Illustration.png" alt="Empty" className="empty-cart"/>
+
+          <div className="empty-cart-msg">
+            <motion.span variants={staggerChildren} className="msg-title">no order selected</motion.span>
+            <motion.span variants={staggerChildren} className="msg-subtitle">Please select an order.</motion.span>
+          </div>
+        </motion.div>
     )
   }
 
 
   const ORDER_SUB_INFO = [
     { label: "Order No.", value: order.orderNumber },
-    { label: "Status", value: order.status }, 
+    { label: "Ordered At", value: order.orderedAt?.toDate().toLocaleString("en-US", {
+                month: "short",
+                day: "numeric",
+                // year: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+              }) }, 
     { label: "Phone No.", value: order.customerInfo.phoneNumber}
   ];
 
@@ -82,8 +103,6 @@ const AdminSidebar = ({selectedOrderId, order}) => {
           return(
             <motion.div 
               className="sidebar-order-card"
-              onClick={() => markOneComplete(item)}
-              whileTap={{scale: 0.9}}
             >
               <div className="sidebar-card-header">
                 <div className="sidebar-card-qty">
@@ -95,6 +114,8 @@ const AdminSidebar = ({selectedOrderId, order}) => {
                 <motion.div 
                   className="sidebar-card-toggle"
                   variants={backgroundFade}
+                  onClick={() => markOneComplete(item)}
+                  whileTap={{scale: 0.9}}
                   animate={!isComplete ? "hidden" : "visible"}
                 >
                   {isComplete && (
@@ -111,14 +132,22 @@ const AdminSidebar = ({selectedOrderId, order}) => {
 
               {/* CUSTOMIZATIONS  */}
               <div className="sidebar-card-cust">
-                {Object.entries(item.customizations ?? {}).map(
-                  ([name, value]) => (
+                {Object.entries(item.customizations ?? {})
+                  .sort(([a], [b]) => {
+                    const indexA = customizationOrder.indexOf(a);
+                    const indexB = customizationOrder.indexOf(b);
+
+                    return (
+                      (indexA === -1 ? Infinity : indexA) -
+                      (indexB === -1 ? Infinity : indexB)
+                    ) || a.localeCompare(b);
+                  })
+                  .map(([name, value]) => (
                     <div key={name} className="customization-card">
                       <span className="cust-name">{name}</span>
                       <span className="cust-val">{value}</span>
                     </div>
-                  )
-                )}
+                  ))}
               </div>
             </motion.div>
           )
@@ -130,6 +159,7 @@ const AdminSidebar = ({selectedOrderId, order}) => {
       <div className="admin-sidebar-footer">
         {isConfirm ? (
           <div>
+            hello
           </div>
         ) : (
           <motion.button 

@@ -4,8 +4,8 @@ const OrderSummaryCard = ({item}) => {
 
   return(
     <div className="order-summary-card">
-      <div className="sum-drink">
-        <img src="/Group 176.png" alt="Drink" />
+      <div className={`sum-drink ${item.menu === "specialty coffees" ? "specialty" : ""}`}>
+        <img src={item.menu === "specialty coffees" ? item.shadowSrc : item.imgSrc} alt="Drink" />
       </div>
 
       <div className="sum-info">

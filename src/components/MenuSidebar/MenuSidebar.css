@@ -74,9 +74,21 @@
 
 .admin-sign-in{
   margin-top: auto;
-  font-family: "Groove";
-  text-transform: uppercase;
+  font-family: "Montserrat";
+  text-transform: capitalize;
   color: #650000;
-  border-bottom: 1px solid #650000;
-  font-size: 10px;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.line{
+  height: 10px;
+  width: 1px;
+  background-color: #65000085;
+}
+
+.admin-sign-in span{
+  border-bottom: 0.2px solid #650000;
 }

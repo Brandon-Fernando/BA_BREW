@@ -15,6 +15,7 @@ const Layout = () => {
   const [menuSidebarOpen, setMenuSidebarOpen] = useState(false);
   const [cartPopupOpen, setCartPopupOpen] = useState(false);
   const [cartSidebarOpen, setCartSidebarOpen] = useState(false);
+  const [itemImg, setItemImg] = useState("");
 
   const overlayOpen = Boolean(
     menuSidebarOpen ||
@@ -69,7 +70,8 @@ const Layout = () => {
       <Outlet 
         context={{
           setCartPopupOpen, 
-          overlayOpen
+          overlayOpen, 
+          setItemImg
         }}
       />
 
@@ -123,6 +125,7 @@ const Layout = () => {
             <CartPopup 
               setCartPopupOpen={setCartPopupOpen}
               setCartSidebarOpen={setCartSidebarOpen}
+              itemImg={itemImg}
             />
 
           </>

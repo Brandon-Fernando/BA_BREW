@@ -71,7 +71,7 @@ const CartItems = ({cart, updateQuantity, removeFromCart}) => {
         // </motion.div>
         <motion.div className="cart-item-wrapper">
           <div className="cart-item-img">
-            <img src="/Group 176.png" alt="Drink" className="cart-item-drink"/>
+            <img src={drink.menu === "specialty coffees" ? drink.shadowSrc : drink.imgSrc} alt="Drink" className={`cart-item-drink ${drink.menu === "specialty coffees" ? "specialty" : ""}`}/>
           </div>
 
           <div className="cart-drink-info">
@@ -80,7 +80,7 @@ const CartItems = ({cart, updateQuantity, removeFromCart}) => {
             <p className="cart-customization">
               {Object.values(drink.customizations ?? {})
                 .filter((value) => value !== "None")
-                .join(" • ")}
+                .join(" • ")} 
             </p>
              
           </div>

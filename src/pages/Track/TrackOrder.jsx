@@ -68,7 +68,11 @@ const TrackOrder = () => {
               <span>Order Complete</span>
             )}
           </motion.span>
-          <motion.span variants={staggerChildren} className="msg-subtitle">Your drinks will show up here once you add to cart.</motion.span>
+          {order.status === "preparing" ? (
+            <motion.span variants={staggerChildren} className="msg-subtitle">Your drink is being prepared.</motion.span>
+          ) : (
+            <motion.span variants={staggerChildren} className="msg-subtitle">Your order is ready for pickup.</motion.span>
+          )}
         </div>
 
         <motion.img

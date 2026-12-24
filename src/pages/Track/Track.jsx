@@ -271,9 +271,19 @@ const Track = () => {
         !error &&
         searchedPhoneNumber &&
         searchedOrders.length === 0 && (
-          <span className="no-results">
-            No orders found.
-          </span>
+           <motion.div
+            className="empty-cart-wrapper"
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.img variants={staggerChildren} src="/States/Empty-State.png" alt="Empty" className="empty-cart"/>
+
+            <div className="empty-cart-msg">
+              <motion.span variants={staggerChildren} className="msg-title">No Orders Found</motion.span>
+              <motion.span variants={staggerChildren} className="msg-subtitle">Try searching another number.</motion.span>
+            </div>
+          </motion.div>
         )}
 
       {/* RESULTS */}

@@ -7,7 +7,7 @@ import HandwritingText from "../HandwritingText";
 import { staggerContainer, staggerChildren } from "../../animations/motionVariants";
 import { useNavigate } from "react-router-dom";
 
-const CartPopup = ({setCartPopupOpen, setCartSidebarOpen}) => {
+const CartPopup = ({setCartPopupOpen, setCartSidebarOpen, itemImg}) => {
   const navigate = useNavigate();
   const handleViewCart = () => {
     setCartPopupOpen(false)
@@ -20,7 +20,7 @@ const CartPopup = ({setCartPopupOpen, setCartSidebarOpen}) => {
     navigate(-1)
   }
 
-
+ 
   return(
     <Popup>
       <motion.div 
@@ -33,7 +33,7 @@ const CartPopup = ({setCartPopupOpen, setCartSidebarOpen}) => {
 
         <div className="cart-popup-info">
           <motion.div variants={staggerChildren} className="cart-popup-drink">
-            <img src="/Group 176.png" alt="Drink" className="popup-drink"/>
+            <img src={itemImg} alt="Drink" className="popup-drink"/>
             <div className="popup-shadow"/>
           </motion.div>
 

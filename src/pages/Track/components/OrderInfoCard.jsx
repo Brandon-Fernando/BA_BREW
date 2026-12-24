@@ -62,7 +62,7 @@ const OrderInfoCard = ({order}) => {
         {order.cart.map((drink) => (
           <div className="track-order-cart-item">
             <div className="track-order-img">
-              <img src={drink.img} alt="Drink"/>
+              <img src={drink.img} alt="Drink" className={`${drink.menu === "specialty coffees" ? "track-order-img-specialty" : ""}`}/>
             </div>
 
             <div className="track-order-drink">

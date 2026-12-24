@@ -18,7 +18,7 @@ const DrinkPage = () => {
   const { menuOption, selectedDrink } = useParams();
   const { addToCart, cart } = useCart();
 
-  const { setCartPopupOpen, overlayOpen } = useOutletContext(); 
+  const { setCartPopupOpen, overlayOpen, setItemImg } = useOutletContext(); 
 
   const menuType = MENU_TYPE[menuOption];
   const drink = menuType.find((item) => item.id === selectedDrink);
@@ -46,6 +46,7 @@ const DrinkPage = () => {
       ...drink,
       customizations: { ...customizations },
     });
+    setItemImg(drink.imgSrc)
 
     setCartPopupOpen(true);
   };
@@ -88,7 +89,7 @@ const DrinkPage = () => {
         <motion.div variants={staggerChildren} className="drink-title-wrapper">
           <span className="main-drink-title">{drink.title}</span>
 
-          <span className="drink-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </span>
+          {/* <span className="drink-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </span> */}
         </motion.div>
 
         {/* CUSTOMIZE DRINK  */}

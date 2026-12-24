@@ -12,6 +12,7 @@ const CartSidebar = ({onClose}) => {
   const { cart, updateQuantity, removeFromCart } = useCart();
 
   const cartLength = cart.length;
+  console.log(cart)
 
   const handleCheckoutClick = (path) => {
     onClose();

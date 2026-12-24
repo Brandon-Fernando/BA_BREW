@@ -13,6 +13,8 @@ import AdminOrders from './pages/Admin/AdminOrders'
 import AdminOrderInfo from './pages/Admin/components/AdminOrderInfo'
 import Cart from './pages/Cart/Cart'
 import TrackOrder from './pages/Track/TrackOrder'
+import PrivacyPolicy from './pages/Terms/PrivacyPolicy'
+import TermsConditions from './pages/Terms/TermsConditions'
 
 function App() {
 
@@ -21,9 +23,12 @@ function App() {
       <Route element={<Layout />}>
         <Route path='/' element={<Home />}/>
 
+        <Route path='/privacy-policy' element={<PrivacyPolicy />}/>
+
+        <Route path='/terms-and-conditions' element={<TermsConditions />}/>
+
         <Route path='/menu' element={<Menu />}/>
 
-        {/* <Route path="/menu/:cookieId" element={<CookieDetails />}/> */}
         <Route path="/menu/:menuOption" element={<MenuOption />}/>
 
         <Route path="/menu/:menuOption/:selectedDrink" element={<DrinkPage />}/>

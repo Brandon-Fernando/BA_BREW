@@ -8,7 +8,8 @@ const NAV_OPTIONS = [
   {label: "home", path: "/"}, 
   {label: "menu", path: "/menu"}, 
   {label: "cart", path: "/cart"}, 
-  {label: "track order", path: "/track"}
+  {label: "track order", path: "/track"}, 
+  {label: "Admin", path: "/admin/signin"}
 ]
 
 
@@ -91,8 +92,10 @@ const MenuSidebar = ({onClose, onOpenCart}) => {
         ))}
       </nav>
 
-      <motion.div variants={staggerChildren} onClick={() => handleNav("/admin/signin")} className="admin-sign-in">
-        <span>admin sign in </span>
+      <motion.div variants={staggerChildren} className="admin-sign-in">
+        <span onClick={() => handleNav("/privacy-policy")}>Privacy Policy</span>
+        <div className="line"/> 
+        <span onClick={() => handleNav("/terms-and-conditions")}>Terms & Conditions</span>
       </motion.div>
     </motion.aside>
   )
