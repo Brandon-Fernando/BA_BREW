@@ -219,13 +219,13 @@ return (
               <span>Text me when my drink is ready. (Optional)</span>
             </div>
 
-            <span className="opt-in-msg">By checking this box, I agree to receive SMS notifications from BA Brew regarding my drink order. Two messages per completed order. Message and data rates may apply. Reply STOP to unsubscribe.</span>
+            {/* <span className="opt-in-msg">By checking this box, I agree to receive SMS notifications from BA Brew regarding my drink order. Two messages per completed order. Message and data rates may apply. Reply STOP to unsubscribe and HELP for help.</span>
             
             <div className="admin-sign-in">
               <span onClick={() => navigate("/privacy-policy")}>Privacy Policy</span>
               <div className="line"/> 
               <span onClick={() => navigate("/terms-and-conditions")}>Terms & Conditions</span>
-            </div>
+            </div> */}
           </motion.div>
 
           {/* ORDER BUTTON  */}
